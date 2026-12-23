@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="IEUM AI 보험 가이드 데모 — 내 보험, 이제는 AI와 내가 직접 이해하고 설계하는 시간" />
+<link rel="icon" href="data:," />
+<title>IEUM AI 보험 가이드</title>
+<style>
+  :root{
+    --brown-950:#211209;
+    --brown-900:#2e1a0e;
+    --brown-800:#3d2415;
+    --brown-700:#54331d;
+    --brown-500:#7a5233;
+    --gold:#c5a059;
+    --gold-light:#e3c98f;
+    --gold-pale:#f3e7cf;
+    --ivory:#fdf8ee;
+    --ivory-2:#f7efdd;
+    --card:#fffdf7;
+    --ink:#2b1c10;
+    --muted:#7d6a55;
+    --line:#e6d9bf;
+    --ok:#3f6b4f;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(46,26,14,.10);
+    --font-sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --font-serif:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:var(--font-sans);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 0px);
+  }
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(33,18,9,.96);color:var(--ivory);
+    border-bottom:1px solid rgba(197,160,89,.45);
+  }
+  .header-inner{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:42px;height:42px;flex:0 0 42px;border:1.5px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--font-serif);font-size:19px;color:var(--gold-light);
+  }
+  .brand-text{line-height:1.25}
+  .brand-text strong{display:block;font-family:var(--font-serif);letter-spacing:.14em;font-size:16px}
+  .brand-text span{font-size:11px;letter-spacing:.28em;color:var(--gold-light)}
+  .main-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .main-nav a{
+    text-decoration:none;font-size:14px;color:#efe3cb;
+    padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;
+  }
+  .main-nav a:hover{background:rgba(197,160,89,.18);color:#fff}
+  .export-btn{
+    margin-left:8px;background:transparent;color:var(--gold-light);
+    border:1px solid rgba(197,160,89,.7);border-radius:999px;
+    padding:9px 14px;min-height:40px;font-size:13px;white-space:nowrap;
+  }
+  .export-btn:hover{background:rgba(197,160,89,.18)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -10%,rgba(197,160,89,.35),transparent 60%),
+      linear-gradient(160deg,var(--brown-950) 0%,var(--brown-800) 58%,var(--brown-700) 100%);
+    color:var(--ivory);padding:64px 0 56px;
+  }
+  .hero-eyebrow{color:var(--gold-light);letter-spacing:.3em;font-size:12px;margin:0 0 18px}
+  .hero h1{
+    font-family:var(--font-serif);font-weight:700;
+    font-size:clamp(30px,5.4vw,52px);line-height:1.32;margin:0 0 20px;max-width:820px;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-light)}
+  .hero-sub{max-width:680px;color:#e9dcc2;font-size:17px;margin:0 0 30px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .hero-meta span{
+    border:1px solid rgba(227,201,143,.55);color:#f3e7cf;border-radius:999px;
+    padding:7px 14px;font-size:13.5px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+    font-size:15.5px;font-weight:600;text-decoration:none;transition:background .15s,transform .15s;
+  }
+  .btn-gold{background:var(--gold);color:var(--brown-950)}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-outline{background:transparent;color:var(--ivory);border-color:rgba(243,231,207,.6)}
+  .btn-outline:hover{background:rgba(243,231,207,.12)}
+  .btn-brown{background:var(--brown-800);color:var(--ivory)}
+  .btn-brown:hover{background:var(--brown-700)}
+  .btn-soft{background:var(--gold-pale);color:var(--brown-800);border-color:var(--line)}
+  .btn-soft:hover{background:#ecdcba}
+  .btn-block{width:100%}
+
+  /* ---------- shortcut cards ---------- */
+  .shortcuts{margin-top:-34px;position:relative;z-index:2}
+  .shortcut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .shortcut{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;text-decoration:none;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:6px;min-height:128px;
+  }
+  .shortcut:hover{border-color:var(--gold)}
+  .shortcut .num{font-family:var(--font-serif);color:var(--gold);font-size:15px;letter-spacing:.1em}
+  .shortcut strong{font-size:17.5px;color:var(--brown-900)}
+  .shortcut span{font-size:13.5px;color:var(--muted)}
+  .shortcut .go{margin-top:auto;font-size:13px;color:var(--brown-500);font-weight:600}
+
+  /* ---------- sections ---------- */
+  section.block{padding:64px 0 8px}
+  .section-head{max-width:720px;margin-bottom:28px}
+  .section-head .kicker{color:var(--brown-500);font-size:13px;letter-spacing:.22em;margin:0 0 10px;font-weight:700}
+  .section-head h2{
+    font-family:var(--font-serif);font-size:clamp(24px,3.6vw,34px);
+    margin:0 0 12px;color:var(--brown-900);line-height:1.4;
+  }
+  .section-head p{margin:0;color:var(--muted);font-size:15.5px}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .note{font-size:13px;color:var(--muted)}
+  .divider{border:0;border-top:1px solid var(--line);margin:26px 0}
+
+  /* ---------- form ---------- */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:7px;color:var(--brown-800)}
+  .field input[type="text"],.field input[type="tel"],.field input[type="number"],
+  .field select,.field textarea{
+    width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);font-size:15.5px;
+  }
+  .field textarea{min-height:104px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:2px solid rgba(197,160,89,.55);border-color:var(--gold);
+  }
+  .channel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .copy-preview{
+    background:var(--ivory-2);border:1px dashed var(--gold);border-radius:14px;
+    padding:18px;white-space:pre-wrap;font-size:14.5px;min-height:150px;color:var(--brown-900);
+  }
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:80;
+    background:var(--brown-900);color:var(--ivory);padding:13px 20px;border-radius:999px;
+    font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- rider design ---------- */
+  .rider-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .rider{
+    text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;display:flex;flex-direction:column;gap:6px;min-height:118px;width:100%;
+  }
+  .rider:hover{border-color:var(--gold)}
+  .rider[aria-pressed="true"]{background:var(--brown-900);border-color:var(--brown-900);color:var(--ivory)}
+  .rider-top{display:flex;align-items:center;gap:10px}
+  .rider-top strong{font-size:16.5px}
+  .tag{
+    font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;
+    padding:3px 9px;background:var(--gold-pale);color:var(--brown-700);white-space:nowrap;
+  }
+  .rider[aria-pressed="true"] .tag{background:var(--gold);color:var(--brown-950)}
+  .rider p{margin:0;font-size:13.5px;color:var(--muted)}
+  .rider[aria-pressed="true"] p{color:#e0d0ae}
+  .rider .state{margin-top:auto;font-size:13px;font-weight:700;color:var(--brown-500)}
+  .rider[aria-pressed="true"] .state{color:var(--gold-light)}
+  .summary-bar{
+    margin-top:18px;background:var(--ivory-2);border:1px solid var(--line);
+    border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  }
+  .summary-bar .grow{flex:1;min-width:220px}
+  .summary-bar strong{color:var(--brown-900)}
+
+  /* ---------- AI Q&A ---------- */
+  .q-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .q-chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:11px 16px;min-height:44px;font-size:14.5px;color:var(--brown-800);text-align:left;
+  }
+  .q-chip:hover{border-color:var(--gold)}
+  .q-chip[aria-pressed="true"]{background:var(--brown-800);color:var(--ivory);border-color:var(--brown-800)}
+  .answer-box{
+    background:var(--ivory-2);border-radius:16px;padding:22px;border:1px solid var(--line);
+  }
+  .answer-box h3{margin:0 0 10px;font-size:17px;color:var(--brown-900)}
+  .answer-box p{margin:0 0 10px;font-size:15px}
+  .answer-box p:last-child{margin-bottom:0}
+
+  /* ---------- tabs / lists ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .tab{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:10px 18px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--brown-800);
+  }
+  .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--brown-950)}
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .check-list li{
+    display:flex;gap:12px;align-items:flex-start;background:#fff;
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;
+  }
+  .check-list .mark{
+    flex:0 0 24px;width:24px;height:24px;border-radius:50%;margin-top:1px;
+    background:var(--gold-pale);color:var(--brown-700);display:grid;place-items:center;
+    font-size:13px;font-weight:800;
+  }
+  .check-list small{display:block;color:var(--muted);font-size:13px}
+
+  /* ---------- photo check ---------- */
+  .photo-drop{
+    border:1.5px dashed var(--gold);border-radius:16px;background:var(--ivory-2);
+    padding:26px;text-align:center;
+  }
+  .photo-drop input[type="file"]{max-width:100%;font-size:14.5px;min-height:44px;padding-top:8px}
+  .photo-preview{margin-top:16px;display:none}
+  .photo-preview img{border-radius:14px;border:1px solid var(--line);max-height:420px;width:auto}
+
+  /* ---------- disease codes ---------- */
+  .search-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .search-row input{
+    flex:1;min-width:220px;min-height:50px;padding:12px 16px;border:1px solid var(--line);
+    border-radius:999px;background:#fff;font-size:15.5px;
+  }
+  .search-row input:focus{outline:2px solid rgba(197,160,89,.55);border-color:var(--gold)}
+  .code-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .code-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .code-card .code{
+    font-family:var(--font-serif);font-size:20px;color:var(--brown-700);letter-spacing:.06em;
+  }
+  .code-card strong{display:block;font-size:16.5px;margin:2px 0 6px;color:var(--brown-900)}
+  .code-card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .empty-state{
+    grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 16px;
+    border:1px dashed var(--line);border-radius:16px;background:#fff;
+  }
+
+  /* ---------- policy sheet ---------- */
+  .policy-sheet{
+    background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  }
+  .policy-head{
+    background:var(--brown-900);color:var(--ivory);padding:18px 22px;
+    display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;
+  }
+  .policy-head strong{font-family:var(--font-serif);font-size:18px;letter-spacing:.04em}
+  .policy-head span{font-size:13px;color:var(--gold-light)}
+  .policy-rows{width:100%;border-collapse:collapse;font-size:14.5px}
+  .policy-rows th,.policy-rows td{padding:13px 18px;text-align:left;border-top:1px solid #f0e6d2;vertical-align:top}
+  .policy-rows th{color:var(--brown-700);font-weight:600;width:34%;background:var(--ivory)}
+  .policy-rows td.amount{font-weight:700;color:var(--brown-900);white-space:nowrap}
+  .policy-foot{padding:16px 22px;background:var(--ivory-2);font-size:14px;color:var(--brown-800)}
+
+  /* ---------- calculators ---------- */
+  .calc-result{
+    background:var(--brown-900);color:var(--ivory);border-radius:16px;padding:24px;margin-top:20px;
+  }
+  .calc-result .label{font-size:13px;letter-spacing:.14em;color:var(--gold-light);margin:0 0 6px}
+  .calc-result .value{font-family:var(--font-serif);font-size:clamp(28px,4.6vw,40px);margin:0;line-height:1.25}
+  .calc-result .detail{margin:12px 0 0;font-size:14px;color:#e0d0ae;white-space:pre-line}
+  .input-suffix{position:relative}
+  .input-suffix span{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:14px;pointer-events:none;
+  }
+  .input-suffix input{padding-right:52px !important}
+
+  /* ---------- roadmap / notice ---------- */
+  .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .road-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .road-step .phase{font-family:var(--font-serif);color:var(--gold);letter-spacing:.16em;font-size:13px}
+  .road-step h3{margin:8px 0 10px;font-size:17.5px;color:var(--brown-900)}
+  .road-step ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+  .notice-list{display:grid;gap:12px}
+  .notice-item{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .notice-item h3{margin:0 0 6px;font-size:16px;color:var(--brown-900)}
+  .notice-item p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* ---------- contact / footer ---------- */
+  .contact-band{
+    margin-top:64px;background:linear-gradient(150deg,var(--brown-950),var(--brown-800));
+    color:var(--ivory);padding:52px 0;
+  }
+  .contact-band h2{font-family:var(--font-serif);font-size:clamp(23px,3.4vw,32px);margin:0 0 12px;line-height:1.45}
+  .contact-band p{color:#e9dcc2;margin:0 0 26px;max-width:640px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .contact-card{
+    border:1px solid rgba(227,201,143,.45);border-radius:16px;padding:20px;
+    text-decoration:none;display:block;background:rgba(253,248,238,.04);min-height:104px;
+  }
+  button.contact-card{width:100%;text-align:left;color:var(--ivory)}
+  .contact-card:hover{background:rgba(253,248,238,.1)}
+  .contact-card small{display:block;color:var(--gold-light);letter-spacing:.14em;font-size:12px;margin-bottom:8px}
+  .contact-card strong{font-size:17px;word-break:break-all}
+  footer{background:var(--brown-950);color:#cdbb98;padding:34px 0 110px;font-size:13.5px}
+  footer .wrap{display:grid;gap:8px}
+  footer strong{color:var(--gold-light);font-family:var(--font-serif);letter-spacing:.12em}
+
+  /* ---------- mobile bottom bar ---------- */
+  .bottom-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+    background:rgba(33,18,9,.97);border-top:1px solid rgba(197,160,89,.5);
+    padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    grid-template-columns:repeat(4,1fr);gap:8px;
+  }
+  .bottom-bar a,.bottom-bar button{
+    min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;text-decoration:none;border:1px solid rgba(227,201,143,.4);
+    color:var(--ivory);background:transparent;padding:8px 4px;text-align:center;
+  }
+  .bottom-bar .primary{background:var(--gold);color:var(--brown-950);border-color:var(--gold)}
+
+  @media (max-width:900px){
+    .main-nav{display:none}
+    .export-btn{margin-left:auto}
+    .shortcut-grid{grid-template-columns:repeat(2,1fr)}
+    .grid-2,.grid-3,.roadmap,.contact-grid{grid-template-columns:1fr}
+    .rider-grid,.code-grid{grid-template-columns:1fr}
+    .channel-row{grid-template-columns:1fr}
+    .bottom-bar{display:grid}
+    .hero{padding:48px 0 52px}
+    section.block{padding-top:48px}
+    .panel{padding:20px}
+    .policy-rows th{width:40%}
+    .policy-rows th,.policy-rows td{padding:12px 14px}
+  }
+  @media (max-width:480px){
+    .shortcut-grid{grid-template-columns:1fr}
+    .wrap{padding:0 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  @media print{
+    .site-header,.bottom-bar,.toast,.hero-actions,.export-btn{display:none !important}
+    body{background:#fff}
+    footer{padding-bottom:34px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="IEUM 보험 가이드 처음으로">
+      <span class="brand-mark" aria-hidden="true">이</span>
+      <span class="brand-text">
+        <strong>IEUM</strong>
+        <span>INSURANCE GUIDE</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#inquiry">문의하기</a>
+      <a href="#design">내보험 설계</a>
+      <a href="#ai">AI 상담</a>
+      <a href="#claim">청구 서류</a>
+      <a href="#codes">질병코드</a>
+      <a href="#calc">예상 계산</a>
+      <a href="#car">자동차보험</a>
+    </nav>
+    <button class="export-btn" type="button" id="exportHtml">HTML 파일로 저장</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===================== HERO ===================== -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero-eyebrow">IEUM INSURANCE GUIDE</p>
+      <h1>내 보험, 이제는 <em>AI와 내가 직접</em><br />이해하고 설계하는 시간</h1>
+      <p class="hero-sub">
+        가입만 하고 잊어버린 보험이 아니라, 내가 이해하고 직접 골라 설계하는 보험.
+        보장 확인부터 예상 보험금 계산, 청구 서류까지 한곳에서 차근차근 확인해 보세요.
+      </p>
+      <div class="hero-meta">
+        <span>프라임에셋 255본부</span>
+        <span>IEUM지사</span>
+        <span>AI 보험 가이드 데모</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#inquiry">상담 문의 남기기</a>
+        <a class="btn btn-outline" href="#design">내보험 직접 설계해보기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SHORTCUTS ===================== -->
+  <div class="wrap shortcuts">
+    <div class="shortcut-grid">
+      <a class="shortcut" href="#photo">
+        <span class="num">01</span>
+        <strong>병원비 보험금 확인</strong>
+        <span>진료비 영수증 사진으로 확인할 항목을 정리해요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+      <a class="shortcut" href="#policy">
+        <span class="num">02</span>
+        <strong>증권 한 장 정리본</strong>
+        <span>복잡한 가입증권을 한 장으로 정리한 예시를 봐요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+      <a class="shortcut" href="#car">
+        <span class="num">03</span>
+        <strong>자동차보험 비교</strong>
+        <span>비교 상담에 필요한 정보를 미리 정리해요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+      <a class="shortcut" href="#codes">
+        <span class="num">04</span>
+        <strong>질병코드 보장 확인</strong>
+        <span>진단서의 질병코드로 관련 보장을 찾아봐요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+      <a class="shortcut" href="#calc">
+        <span class="num">05</span>
+        <strong>예상금액 계산</strong>
+        <span>실손·수술비·진단비 예상 수령액을 계산해요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+      <a class="shortcut" href="#ai">
+        <span class="num">06</span>
+        <strong>AI에게 물어보기</strong>
+        <span>보험 기초 질문에 대한 답을 먼저 확인해요</span>
+        <span class="go">바로가기 →</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================== INQUIRY ===================== -->
+  <section class="block" id="inquiry">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">CUSTOMER INQUIRY</p>
+        <h2>고객 직접 문의</h2>
+        <p>문의 내용을 적으면 카카오톡·문자·인스타그램 DM에 그대로 붙여넣을 수 있는 문구로 만들어 드려요. 입력한 내용은 이 페이지에 저장되지 않습니다.</p>
+      </div>
+      <div class="grid-2">
+        <form class="panel" id="inquiryForm" autocomplete="off">
+          <div class="field">
+            <label for="inqName">이름</label>
+            <input type="text" id="inqName" placeholder="예) 김지아" />
+          </div>
+          <div class="field">
+            <label for="inqTopic">문의 주제</label>
+            <select id="inqTopic">
+              <option>내 보험 보장 점검</option>
+              <option>병원비 보험금 확인</option>
+              <option>가입증권 한 장 정리</option>
+              <option>자동차보험 비교</option>
+              <option>질병코드 보장 확인</option>
+              <option>새 보험 설계 상담</option>
+              <option>기타 문의</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inqAge">연령대 (선택)</label>
+            <select id="inqAge">
+              <option value="">선택 안 함</option>
+              <option>20대</option><option>30대</option><option>40대</option>
+              <option>50대</option><option>60대 이상</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inqMsg">문의 내용</label>
+            <textarea id="inqMsg" placeholder="궁금한 내용을 편하게 적어주세요. 예) 실손보험이 있는데 병원비를 얼마나 받을 수 있는지 궁금해요."></textarea>
+          </div>
+          <p class="note">주민등록번호, 계좌번호 같은 민감한 정보는 적지 마세요. 상담이 확정된 뒤 필요한 범위에서만 안내드립니다.</p>
+        </form>
+        <div class="panel">
+          <h3 style="margin:0 0 14px;color:var(--brown-900)">보낼 문구 미리보기</h3>
+          <div class="copy-preview" id="inqPreview" aria-live="polite"></div>
+          <hr class="divider" />
+          <div class="channel-row">
+            <button class="btn btn-brown" type="button" data-copy-inquiry="카카오톡">카톡 문구 복사</button>
+            <a class="btn btn-gold" id="smsLink" href="sms:01036633389">문자로 보내기</a>
+            <button class="btn btn-soft" type="button" data-copy-inquiry="인스타그램 DM">인스타 DM 문구 복사</button>
+          </div>
+          <p class="note" style="margin-top:14px">
+            카카오톡 오픈채팅과 인스타그램(<strong>@ieum_jeehyun</strong>)에서는 복사한 문구를 붙여넣어 보내주세요.
+            문자 문의는 <strong>010-3663-3389</strong> 로 바로 연결됩니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DESIGN ===================== -->
+  <section class="block" id="design">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">MY INSURANCE DESIGN</p>
+        <h2>내보험 직접 설계</h2>
+        <p>필요하다고 생각되는 보장을 눌러 담아보세요. 14개 특약 중 무엇을 우선으로 챙길지, 상담 전에 내 생각을 정리하는 데 도움이 됩니다.</p>
+      </div>
+      <div class="rider-grid" id="riderGrid"></div>
+      <div class="summary-bar">
+        <div class="grow">
+          <strong id="riderSummary">아직 담은 보장이 없어요.</strong>
+          <div class="note" id="riderList">카드를 눌러 필요한 보장을 담아보세요.</div>
+        </div>
+        <button class="btn btn-brown" type="button" id="copyDesign">설계 요약 복사하기</button>
+        <button class="btn btn-soft" type="button" id="clearDesign">초기화</button>
+      </div>
+      <p class="note" style="margin-top:12px">담은 보장은 상담 참고용 정리입니다. 실제 가입 가능 여부와 보험료는 나이·건강 상태·보험사 심사에 따라 달라집니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== AI Q&A ===================== -->
+  <section class="block" id="ai">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">AI BASIC CONSULTING</p>
+        <h2>AI 보험 기초상담</h2>
+        <p>자주 묻는 질문을 눌러보면 기초 답변을 먼저 확인할 수 있어요. 내 상황에 맞는 정확한 답은 상담에서 함께 확인해 드립니다.</p>
+      </div>
+      <div class="panel">
+        <div class="q-grid" id="questionGrid"></div>
+        <div class="answer-box" id="answerBox" aria-live="polite">
+          <h3>질문을 선택해 주세요</h3>
+          <p>위 추천질문 중 궁금한 것을 누르면 이곳에 답변이 표시됩니다.</p>
+        </div>
+        <p class="note" style="margin-top:14px">기초상담 답변은 일반적인 안내이며, 가입한 상품의 약관이 최종 기준입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLAIM DOCS ===================== -->
+  <section class="block" id="claim">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">CLAIM DOCUMENTS</p>
+        <h2>보험금 청구 필요서류</h2>
+        <p>청구 종류별로 준비하면 좋은 서류를 정리했어요. 보험사와 청구 금액에 따라 추가 서류가 필요할 수 있습니다.</p>
+      </div>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="청구 종류">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-claim="silson">실손의료비</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-claim="diagnosis">진단비</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-claim="surgery">수술비</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-claim="admission">입원일당</button>
+        </div>
+        <ul class="check-list" id="claimList"></ul>
+        <p class="note" style="margin-top:16px">서류를 사진으로 찍어 보낼 때는 글자가 선명하게 보이도록, 모서리가 잘리지 않게 촬영해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTO CHECK ===================== -->
+  <section class="block" id="photo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">HOSPITAL BILL CHECK</p>
+        <h2>병원비 예상금액 사진 확인</h2>
+        <p>진료비 영수증이나 세부내역서 사진을 올려 미리보기로 확인하고, 보험금 계산에 필요한 금액이 어디에 적혀 있는지 짚어보세요. 사진은 이 기기 안에서만 표시되고 어디에도 전송·저장되지 않습니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="photo-drop">
+            <p style="margin:0 0 6px;font-weight:700;color:var(--brown-900)">영수증 사진 선택</p>
+            <p class="note" style="margin:0 0 12px">진료비 계산서·영수증, 진료비 세부내역서 사진을 선택해 주세요.</p>
+            <input type="file" id="billPhoto" accept="image/*" aria-label="진료비 영수증 사진 선택" />
+            <div class="photo-preview" id="photoPreview">
+              <img id="photoImg" alt="선택한 진료비 영수증 미리보기" />
+              <p class="note" id="photoName" style="margin-top:10px"></p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 16px;color:var(--brown-900)">사진에서 확인할 4가지</h3>
+          <ul class="check-list">
+            <li><span class="mark">1</span><span><strong>급여 본인부담금</strong><small>건강보험이 적용된 항목 중 내가 낸 금액이에요. 실손 계산의 기준이 됩니다.</small></span></li>
+            <li><span class="mark">2</span><span><strong>비급여 금액</strong><small>건강보험이 적용되지 않은 항목이에요. 도수치료·주사료 등은 별도 한도가 있을 수 있어요.</small></span></li>
+            <li><span class="mark">3</span><span><strong>진료일과 병원명</strong><small>청구 기한(통상 3년)과 통원·입원 구분을 확인하는 데 필요해요.</small></span></li>
+            <li><span class="mark">4</span><span><strong>질병코드</strong><small>진단서나 처방전에 적힌 코드로 진단비·수술비 해당 여부를 확인할 수 있어요.</small></span></li>
+          </ul>
+          <a class="btn btn-brown btn-block" href="#calc" style="margin-top:18px">확인한 금액으로 예상 보험금 계산하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DISEASE CODES ===================== -->
+  <section class="block" id="codes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">DISEASE CODE</p>
+        <h2>질병코드 보장 확인</h2>
+        <p>진단서에 적힌 질병코드나 병명으로 검색해 보세요. 어떤 보장과 연결되는지 기초 정보를 확인할 수 있습니다.</p>
+      </div>
+      <div class="search-row">
+        <input type="text" id="codeSearch" placeholder="예) C50, 뇌경색, 당뇨, 골절" aria-label="질병코드 또는 병명 검색" />
+        <button class="btn btn-soft" type="button" id="codeReset">전체 보기</button>
+      </div>
+      <div class="code-grid" id="codeGrid"></div>
+      <p class="note" style="margin-top:14px">같은 병명이라도 약관의 보장 정의(예: 유사암, 뇌혈관질환 범위)에 따라 지급 여부가 달라질 수 있어요. 진단서 코드를 들고 상담에서 정확히 확인해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== POLICY SHEET ===================== -->
+  <section class="block" id="policy">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">POLICY ONE-PAGE</p>
+        <h2>가입증권 한 장 정리본 예시</h2>
+        <p>여러 장의 증권을 보장 항목 중심으로 한 장에 정리하면 이렇게 보입니다. 아래는 이해를 돕기 위한 가상의 예시입니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="policy-sheet">
+          <div class="policy-head">
+            <strong>내 보험 한 장 정리</strong>
+            <span>예시 · 40대 여성 기준</span>
+          </div>
+          <table class="policy-rows">
+            <tr><th>실손의료비</th><td>입원·통원 병원비 보장</td><td class="amount">5,000만원</td></tr>
+            <tr><th>암 진단비</th><td>일반암 진단 시 지급</td><td class="amount">3,000만원</td></tr>
+            <tr><th>뇌혈관질환 진단비</th><td>뇌출혈·뇌경색 등 포함</td><td class="amount">2,000만원</td></tr>
+            <tr><th>허혈성심장질환 진단비</th><td>협심증·심근경색 등 포함</td><td class="amount">2,000만원</td></tr>
+            <tr><th>수술비</th><td>수술 종류(1~5종)에 따라 차등</td><td class="amount">최대 1,000만원</td></tr>
+            <tr><th>입원일당</th><td>입원 1일당 지급</td><td class="amount">3만원</td></tr>
+            <tr><th>운전자보험</th><td>교통사고처리지원금 등</td><td class="amount">별도 가입</td></tr>
+          </table>
+          <div class="policy-foot">월 보험료 합계 <strong>약 118,000원</strong> · 보장 만기 100세 · 납입 20년 (예시 금액)</div>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 16px;color:var(--brown-900)">한 장 정리본으로 확인하는 것</h3>
+          <ul class="check-list">
+            <li><span class="mark">✓</span><span><strong>중복 보장</strong><small>같은 보장이 여러 증권에 겹쳐 있는지, 보험료가 새는 곳은 없는지 봅니다.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>빠진 보장</strong><small>뇌·심장처럼 큰 병에 대한 진단비가 비어 있지 않은지 확인합니다.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>만기와 갱신</strong><small>언제까지 보장되는지, 갱신 때 보험료가 오르는 구조인지 짚어드립니다.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>월 보험료 총합</strong><small>흩어진 보험료를 한눈에 보고 가계에 맞는 수준인지 함께 판단합니다.</small></span></li>
+          </ul>
+          <a class="btn btn-gold btn-block" href="#inquiry" style="margin-top:18px">내 증권도 한 장으로 정리 요청하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALCULATORS ===================== -->
+  <section class="block" id="calc">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">ESTIMATE CALCULATOR</p>
+        <h2>예상금액 계산</h2>
+        <p>영수증과 증권에 적힌 금액을 넣으면 예상 수령액을 대략 계산해 드려요. 실제 지급액은 약관·공제·한도에 따라 달라지는 참고용 계산입니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 실손 -->
+        <form class="panel" id="silsonForm">
+          <h3 style="margin:0 0 6px;color:var(--brown-900)">실손의료비 예상 계산</h3>
+          <p class="note" style="margin:0 0 18px">진료비 영수증의 급여 본인부담금과 비급여 금액을 입력하세요.</p>
+          <div class="field">
+            <label for="silsonType">진료 구분</label>
+            <select id="silsonType">
+              <option value="in">입원</option>
+              <option value="out">통원 (외래·약제비)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="silsonGen">실손 세대</label>
+            <select id="silsonGen">
+              <option value="4">4세대 (2021년 7월 이후 가입)</option>
+              <option value="3">3세대 (2017년 4월~2021년 6월)</option>
+              <option value="2">2세대 (2009년 10월~2017년 3월)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="silsonCovered">급여 본인부담금</label>
+            <div class="input-suffix">
+              <input type="number" id="silsonCovered" inputmode="numeric" min="0" placeholder="예) 300000" />
+              <span>원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="silsonNonCovered">비급여 금액</label>
+            <div class="input-suffix">
+              <input type="number" id="silsonNonCovered" inputmode="numeric" min="0" placeholder="예) 200000" />
+              <span>원</span>
+            </div>
+          </div>
+          <button class="btn btn-brown btn-block" type="submit">예상 수령액 계산하기</button>
+          <div class="calc-result" id="silsonResult" aria-live="polite">
+            <p class="label">예상 수령액</p>
+            <p class="value">— 원</p>
+            <p class="detail">금액을 입력하고 계산 버튼을 눌러주세요.</p>
+          </div>
+        </form>
+
+        <!-- 수술비·진단비 -->
+        <form class="panel" id="diagForm">
+          <h3 style="margin:0 0 6px;color:var(--brown-900)">수술비 · 진단비 예상 계산</h3>
+          <p class="note" style="margin:0 0 18px">증권에 적힌 진단비 가입금액과 수술비 기준금액을 입력하세요.</p>
+          <div class="field">
+            <label for="diagAmount">진단비 가입금액</label>
+            <div class="input-suffix">
+              <input type="number" id="diagAmount" inputmode="numeric" min="0" placeholder="예) 3000" />
+              <span>만원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="diagRate">진단 구분</label>
+            <select id="diagRate">
+              <option value="1">일반 진단 (가입금액 100%)</option>
+              <option value="0.2">유사암 등 소액 진단 (예: 20%)</option>
+              <option value="0.1">유사암 등 소액 진단 (예: 10%)</option>
+              <option value="0">진단비 해당 없음</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="surgAmount">수술비 기준금액 (5종 기준)</label>
+            <div class="input-suffix">
+              <input type="number" id="surgAmount" inputmode="numeric" min="0" placeholder="예) 1000" />
+              <span>만원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="surgClass">수술 종류</label>
+            <select id="surgClass">
+              <option value="0">수술 없음</option>
+              <option value="0.1">1종 수술 (기준금액의 10% 예시)</option>
+              <option value="0.3">2종 수술 (기준금액의 30% 예시)</option>
+              <option value="0.5">3종 수술 (기준금액의 50% 예시)</option>
+              <option value="0.7">4종 수술 (기준금액의 70% 예시)</option>
+              <option value="1">5종 수술 (기준금액의 100% 예시)</option>
+            </select>
+          </div>
+          <button class="btn btn-brown btn-block" type="submit">예상 수령액 계산하기</button>
+          <div class="calc-result" id="diagResult" aria-live="polite">
+            <p class="label">예상 수령액 합계</p>
+            <p class="value">— 원</p>
+            <p class="detail">금액을 입력하고 계산 버튼을 눌러주세요.</p>
+          </div>
+        </form>
+      </div>
+      <p class="note" style="margin-top:14px">
+        실손 계산은 세대별 보상 비율(예: 4세대 입원 급여 80%·비급여 70%)과 통원 공제금액을 단순 적용한 추정치입니다.
+        도수치료·체외충격파·증식치료, 비급여 주사료, MRI 등은 별도 한도와 공제가 있어 결과가 다를 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== CAR ===================== -->
+  <section class="block" id="car">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">CAR INSURANCE</p>
+        <h2>자동차보험 비교 상담</h2>
+        <p>갱신 시기가 다가오면 보험사별 조건을 비교해 드려요. 아래 정보를 정리해 복사하면 상담이 훨씬 빨라집니다.</p>
+      </div>
+      <div class="grid-2">
+        <form class="panel" id="carForm" autocomplete="off">
+          <div class="field">
+            <label for="carModel">차종</label>
+            <input type="text" id="carModel" placeholder="예) 아반떼 CN7, 쏘렌토 MQ4" />
+          </div>
+          <div class="grid-2" style="gap:14px">
+            <div class="field">
+              <label for="carYear">연식</label>
+              <input type="text" id="carYear" inputmode="numeric" placeholder="예) 2022" />
+            </div>
+            <div class="field">
+              <label for="carAge">운전자 연령 한정</label>
+              <select id="carAge">
+                <option>본인만 운전</option>
+                <option>부부 한정</option>
+                <option>가족 한정</option>
+                <option>누구나 운전</option>
+                <option>아직 모르겠어요</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="carKm">연간 주행거리</label>
+            <select id="carKm">
+              <option>5,000km 이하</option>
+              <option>5,000~10,000km</option>
+              <option>10,000~15,000km</option>
+              <option>15,000km 초과</option>
+              <option>아직 모르겠어요</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="carRenew">갱신 예정 시기</label>
+            <input type="text" id="carRenew" placeholder="예) 2027년 3월" />
+          </div>
+          <button class="btn btn-brown btn-block" type="button" id="copyCar">비교 상담 문구 복사하기</button>
+        </form>
+        <div class="panel">
+          <h3 style="margin:0 0 16px;color:var(--brown-900)">비교할 때 함께 보는 것</h3>
+          <ul class="check-list">
+            <li><span class="mark">✓</span><span><strong>대인·대물 한도</strong><small>대물은 최소 5억~10억 수준으로 넉넉히 잡는 경우가 많아요.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>자기신체사고 vs 자동차상해</strong><small>보장 범위가 넓은 자동차상해 특약을 비교해 드립니다.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>할인 특약</strong><small>주행거리, 블랙박스, 자녀, 안전운전 점수 등 적용 가능한 할인을 챙깁니다.</small></span></li>
+            <li><span class="mark">✓</span><span><strong>자기차량손해</strong><small>차량 가액과 자기부담금 비율에 따라 보험료 차이가 커서 함께 계산합니다.</small></span></li>
+          </ul>
+          <p class="note" style="margin-top:16px">차량번호와 주민등록번호는 상담이 확정된 뒤 안전한 경로로만 안내받아요. 이 페이지에는 입력하지 마세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <section class="block" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">DEVELOPMENT PLAN</p>
+        <h2>발전 계획</h2>
+        <p>IEUM AI 보험 가이드는 고객이 스스로 이해하고 설계하는 경험을 단계적으로 넓혀갑니다.</p>
+      </div>
+      <div class="roadmap">
+        <div class="road-step">
+          <span class="phase">PHASE 1 · 지금</span>
+          <h3>이해하고 정리하기</h3>
+          <ul>
+            <li>증권 한 장 정리본 제공</li>
+            <li>질병코드·청구 서류 안내</li>
+            <li>실손·진단비 예상 계산</li>
+            <li>AI 기초상담 추천질문</li>
+          </ul>
+        </div>
+        <div class="road-step">
+          <span class="phase">PHASE 2 · 다음</span>
+          <h3>사진으로 확인하기</h3>
+          <ul>
+            <li>영수증 사진 금액 자동 인식</li>
+            <li>진단서 질병코드 자동 확인</li>
+            <li>내 보장과의 자동 대조</li>
+            <li>청구 가능 항목 알림</li>
+          </ul>
+        </div>
+        <div class="road-step">
+          <span class="phase">PHASE 3 · 이후</span>
+          <h3>함께 설계하기</h3>
+          <ul>
+            <li>가족 구성별 맞춤 설계 제안</li>
+            <li>갱신·만기 일정 관리</li>
+            <li>자동차보험 자동 비교</li>
+            <li>상담 예약과 사후 관리 연결</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIVACY ===================== -->
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">PRIVACY NOTICE</p>
+        <h2>개인정보 동의 안내</h2>
+        <p>상담 과정에서 개인정보가 어떻게 다뤄지는지 미리 알려드립니다.</p>
+      </div>
+      <div class="notice-list">
+        <div class="notice-item">
+          <h3>이 페이지에서 입력한 내용</h3>
+          <p>문의 문구 만들기, 보장 담기, 예상 계산에 입력한 내용은 이 페이지에 저장되지 않으며 서버로 전송되지 않습니다. 복사 버튼을 눌러 직접 보내신 내용만 상담에 사용됩니다.</p>
+        </div>
+        <div class="notice-item">
+          <h3>상담 시 수집하는 정보</h3>
+          <p>이름, 연락처, 연령대 등 상담에 필요한 최소한의 정보만 수집합니다. 주민등록번호·계좌번호 등 민감한 정보는 계약 진행 단계에서 보험사의 정식 절차를 통해서만 다룹니다.</p>
+        </div>
+        <div class="notice-item">
+          <h3>이용 목적과 보관</h3>
+          <p>수집한 정보는 보험 상담, 보장 분석, 계약 안내 목적으로만 사용하며, 목적이 달성되거나 동의를 철회하시면 지체 없이 파기합니다. 제3자에게 임의로 제공하지 않습니다.</p>
+        </div>
+        <div class="notice-item">
+          <h3>동의 철회와 문의</h3>
+          <p>개인정보 이용에 대한 동의 철회나 열람·정정 요청은 문자(010-3663-3389) 또는 인스타그램 DM(@ieum_jeehyun)으로 연락 주시면 바로 처리해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact-band" id="contact">
+    <div class="wrap">
+      <h2>궁금한 점이 있으면<br />편한 방법으로 연락 주세요</h2>
+      <p>프라임에셋 255본부 IEUM지사가 내 보험을 이해하고 설계하는 과정을 함께합니다. 상담은 부담 없이, 이해가 먼저입니다.</p>
+      <div class="contact-grid">
+        <button class="contact-card" type="button" id="kakaoCopy">
+          <small>KAKAOTALK</small>
+          <strong>카카오톡 오픈채팅</strong>
+          <span style="display:block;margin-top:6px;font-size:13.5px;color:#e9dcc2">문의 문구를 복사해 붙여넣어 보내주세요</span>
+        </button>
+        <a class="contact-card" href="sms:01036633389">
+          <small>SMS · CALL</small>
+          <strong>010-3663-3389</strong>
+          <span style="display:block;margin-top:6px;font-size:13.5px;color:#e9dcc2">문자로 바로 문의하기</span>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/ieum_jeehyun/" target="_blank" rel="noopener">
+          <small>INSTAGRAM</small>
+          <strong>@ieum_jeehyun</strong>
+          <span style="display:block;margin-top:6px;font-size:13.5px;color:#e9dcc2">DM으로 문의하기</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>IEUM INSURANCE GUIDE</strong>
+    <span>프라임에셋 255본부 IEUM지사 · 기획 강지현</span>
+    <span>이 페이지는 IEUM AI 보험 가이드 데모입니다. 계산 결과와 안내는 참고용이며, 실제 보장 내용과 지급 여부는 가입한 상품의 약관과 보험사 심사를 기준으로 합니다.</span>
+    <span>© IEUM. 내 보험, 이제는 AI와 내가 직접 이해하고 설계하는 시간.</span>
+  </div>
+</footer>
+
+<nav class="bottom-bar" aria-label="빠른 연락 메뉴">
+  <a href="tel:01036633389">전화</a>
+  <a href="sms:01036633389">문자</a>
+  <a class="primary" href="#inquiry">문의하기</a>
+  <a href="#top">맨 위로</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(doneMsg); }
+      catch (e) { toast("복사에 실패했어요. 문구를 길게 눌러 직접 복사해 주세요."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(doneMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function won(n) {
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  /* ---------- HTML export ---------- */
+  document.getElementById("exportHtml").addEventListener("click", function () {
+    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "ieum-ai-demo.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast("HTML 파일로 저장했어요. 그대로 공유하거나 저장소에 올릴 수 있어요.");
+  });
+
+  /* ---------- inquiry ---------- */
+  var inqName = document.getElementById("inqName");
+  var inqTopic = document.getElementById("inqTopic");
+  var inqAge = document.getElementById("inqAge");
+  var inqMsg = document.getElementById("inqMsg");
+  var inqPreview = document.getElementById("inqPreview");
+  var smsLink = document.getElementById("smsLink");
+
+  function inquiryText() {
+    var lines = ["[IEUM 보험 가이드 문의]"];
+    if (inqName.value.trim()) lines.push("이름: " + inqName.value.trim());
+    lines.push("문의 주제: " + inqTopic.value);
+    if (inqAge.value) lines.push("연령대: " + inqAge.value);
+    lines.push("문의 내용: " + (inqMsg.value.trim() || "상담을 받고 싶어요."));
+    lines.push("상담 가능한 시간을 알려주시면 감사하겠습니다.");
+    return lines.join("\n");
+  }
+  function renderInquiry() {
+    var text = inquiryText();
+    inqPreview.textContent = text;
+    smsLink.href = "sms:01036633389?&body=" + encodeURIComponent(text);
+  }
+  [inqName, inqTopic, inqAge, inqMsg].forEach(function (el) {
+    el.addEventListener("input", renderInquiry);
+    el.addEventListener("change", renderInquiry);
+  });
+  renderInquiry();
+
+  document.querySelectorAll("[data-copy-inquiry]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyText(inquiryText(), btn.getAttribute("data-copy-inquiry") + "에 붙여넣을 문구를 복사했어요.");
+    });
+  });
+  document.getElementById("kakaoCopy").addEventListener("click", function () {
+    copyText(inquiryText(), "문의 문구를 복사했어요. 카카오톡 오픈채팅에 붙여넣어 보내주세요.");
+  });
+
+  /* ---------- rider design (14) ---------- */
+  var riders = [
+    { name: "실손의료비", tag: "기본", desc: "병원비 중 본인부담금을 보장하는 가장 기본이 되는 보장입니다." },
+    { name: "암 진단비", tag: "3대 진단", desc: "암 진단 시 치료비와 생활비로 쓸 수 있는 목돈을 지급합니다." },
+    { name: "뇌혈관질환 진단비", tag: "3대 진단", desc: "뇌출혈뿐 아니라 뇌경색까지 포함하는 넓은 범위를 확인하세요." },
+    { name: "허혈성심장질환 진단비", tag: "3대 진단", desc: "급성심근경색만이 아니라 협심증까지 포함되는지가 중요합니다." },
+    { name: "수술비", tag: "치료", desc: "수술 종류(1~5종)에 따라 차등 지급되는 보장입니다." },
+    { name: "입원일당", tag: "치료", desc: "입원한 날수만큼 정액을 지급해 간병·생활비에 보탬이 됩니다." },
+    { name: "간병인사용일당", tag: "노후", desc: "간병인을 고용했을 때 하루 단위로 비용을 지원합니다." },
+    { name: "치매진단비", tag: "노후", desc: "치매 진단 단계에 따라 목돈 또는 연금 형태로 지급됩니다." },
+    { name: "골절진단비", tag: "생활", desc: "넘어짐·사고로 골절됐을 때 진단 확정 시 지급됩니다." },
+    { name: "화상진단비", tag: "생활", desc: "일상 속 화상 사고에 대비하는 소액 진단 보장입니다." },
+    { name: "운전자보험", tag: "운전", desc: "교통사고처리지원금, 벌금, 변호사선임비용 등을 보장합니다." },
+    { name: "자동차보험", tag: "운전", desc: "대인·대물 배상과 자기차량손해를 보장하는 의무보험입니다." },
+    { name: "화재·배상책임", tag: "생활", desc: "집 화재와 일상생활 중 타인에게 끼친 손해를 보장합니다." },
+    { name: "치아보험", tag: "치료", desc: "임플란트·크라운 등 비싼 치과 치료비를 보장합니다." }
+  ];
+  var riderGrid = document.getElementById("riderGrid");
+  var selected = {};
+  riders.forEach(function (r, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rider";
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML =
+      '<span class="rider-top"><strong></strong><span class="tag"></span></span>' +
+      "<p></p>" +
+      '<span class="state">눌러서 담기</span>';
+    btn.querySelector("strong").textContent = r.name;
+    btn.querySelector(".tag").textContent = r.tag;
+    btn.querySelector("p").textContent = r.desc;
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.querySelector(".state").textContent = on ? "담았어요 · 다시 누르면 빼기" : "눌러서 담기";
+      if (on) selected[i] = r.name; else delete selected[i];
+      renderDesign();
+    });
+    riderGrid.appendChild(btn);
+  });
+  function selectedNames() {
+    return Object.keys(selected).sort(function (a, b) { return a - b; })
+      .map(function (k) { return selected[k]; });
+  }
+  function renderDesign() {
+    var names = selectedNames();
+    var summary = document.getElementById("riderSummary");
+    var list = document.getElementById("riderList");
+    if (!names.length) {
+      summary.textContent = "아직 담은 보장이 없어요.";
+      list.textContent = "카드를 눌러 필요한 보장을 담아보세요.";
+    } else {
+      summary.textContent = "총 " + names.length + "개 보장을 담았어요.";
+      list.textContent = names.join(" · ");
+    }
+  }
+  document.getElementById("copyDesign").addEventListener("click", function () {
+    var names = selectedNames();
+    if (!names.length) { toast("먼저 필요한 보장을 담아주세요."); return; }
+    copyText(
+      "[IEUM 내보험 직접 설계]\n관심 보장 (" + names.length + "개): " + names.join(", ") +
+      "\n이 보장들을 중심으로 상담받고 싶어요.",
+      "설계 요약을 복사했어요. 문의할 때 붙여넣어 보내주세요."
+    );
+  });
+  document.getElementById("clearDesign").addEventListener("click", function () {
+    selected = {};
+    riderGrid.querySelectorAll(".rider").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", "false");
+      btn.querySelector(".state").textContent = "눌러서 담기";
+    });
+    renderDesign();
+  });
+
+  /* ---------- AI Q&A (10) ---------- */
+  var qa = [
+    { q: "실손보험은 꼭 있어야 하나요?",
+      a: ["실손의료비는 병원비 중 건강보험이 적용되지 않은 본인부담금을 보장하는, 가장 기본이 되는 보험입니다.",
+          "큰 병이 아니어도 입원·수술·통원 치료비 부담을 줄여주기 때문에 보통 가장 먼저 챙기는 보장으로 봅니다. 이미 가입한 실손이 있다면 세대와 보장 범위를 먼저 확인해 보세요."] },
+    { q: "암 진단비는 얼마가 적당한가요?",
+      a: ["정답은 없지만, 치료 기간 동안 소득이 줄어드는 점까지 고려해 보통 3,000만원 이상을 목표로 잡는 경우가 많습니다.",
+          "유사암(갑상선암 등)은 일반암보다 적게 지급되는 경우가 많으니, 일반암과 유사암의 지급 금액을 나눠 확인하는 것이 중요합니다."] },
+    { q: "뇌출혈과 뇌혈관질환은 뭐가 다른가요?",
+      a: ["뇌출혈은 뇌혈관질환 중 일부만 가리키는 좁은 범위이고, 뇌혈관질환 진단비는 뇌경색까지 포함하는 넓은 범위입니다.",
+          "오래된 보험은 뇌출혈만 보장하는 경우가 많아, 증권에서 보장 범위를 꼭 확인해 보세요."] },
+    { q: "갱신형과 비갱신형, 뭐가 좋나요?",
+      a: ["갱신형은 처음 보험료가 저렴하지만 갱신 때마다 오를 수 있고, 비갱신형은 처음부터 보험료가 고정되는 대신 시작 보험료가 높습니다.",
+          "오래 유지할 보장이라면 총 납입액을 비교해 보는 것이 좋고, 실손처럼 갱신이 기본인 상품은 예외입니다."] },
+    { q: "보험료는 월급의 몇 %가 적당한가요?",
+      a: ["일반적으로 소득의 5~10% 안에서 보장성 보험료를 관리하는 것을 기준으로 삼는 경우가 많습니다.",
+          "저축성·연금 보험까지 합치면 비율이 달라지므로, 보장성 보험료만 따로 떼어 보는 것이 좋습니다."] },
+    { q: "이미 가입한 보험, 해지해도 될까요?",
+      a: ["해지 전에 새 보험 가입이 가능한지, 기존 보장의 만기와 해지환급금을 먼저 확인해야 합니다. 건강 상태가 바뀌었다면 새 가입이 거절될 수도 있어요.",
+          "증권 한 장 정리본으로 중복과 부족을 먼저 확인한 뒤 결정하는 것을 권합니다."] },
+    { q: "보험금 청구는 언제까지 해야 하나요?",
+      a: ["보험금 청구권은 통상 3년이 지나면 소멸시효가 완성됩니다. 병원 다녀온 지 오래된 영수증이 있다면 서둘러 확인해 보세요.",
+          "청구에 필요한 서류는 위 '보험금 청구 필요서류'에서 종류별로 확인할 수 있습니다."] },
+    { q: "운전자보험과 자동차보험은 뭐가 다른가요?",
+      a: ["자동차보험은 상대방 피해와 내 차 손해를 보장하는 의무보험이고, 운전자보험은 형사합의금·벌금·변호사선임비용처럼 운전자 본인의 법적 비용을 보장합니다.",
+          "둘은 역할이 달라서 함께 가입하는 경우가 많습니다."] },
+    { q: "어린이보험은 언제까지 가입할 수 있나요?",
+      a: ["보험사마다 다르지만 보통 만 15세 또는 30세까지 가입할 수 있는 상품이 많습니다. 태아보험은 임신 중 특정 주수 안에 가입해야 합니다.",
+          "어릴수록 보험료가 저렴하고 보장 기간을 길게 잡을 수 있어, 출생 전후로 준비하는 경우가 많습니다."] },
+    { q: "건강검진에서 이상 소견이 나왔는데 가입되나요?",
+      a: ["고지 의무에 따라 최근 진단·치료·검사 이력을 알려야 하며, 결과에 따라 가입 거절, 보험료 할증, 특정 부위 보장 제외(부담보) 조건이 붙을 수 있습니다.",
+          "고지를 빠뜨리면 나중에 보험금이 지급되지 않을 수 있으니, 상담에서 이력을 정확히 알려주세요."] }
+  ];
+  var questionGrid = document.getElementById("questionGrid");
+  var answerBox = document.getElementById("answerBox");
+  qa.forEach(function (item) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-chip";
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = item.q;
+    btn.addEventListener("click", function () {
+      questionGrid.querySelectorAll(".q-chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", "false");
+      });
+      btn.setAttribute("aria-pressed", "true");
+      answerBox.innerHTML = "";
+      var h = document.createElement("h3");
+      h.textContent = item.q;
+      answerBox.appendChild(h);
+      item.a.forEach(function (para) {
+        var p = document.createElement("p");
+        p.textContent = para;
+        answerBox.appendChild(p);
+      });
+    });
+    questionGrid.appendChild(btn);
+  });
+
+  /* ---------- claim documents ---------- */
+  var claimDocs = {
+    silson: [
+      ["진료비 계산서·영수증", "병원에서 발급받는 기본 영수증입니다."],
+      ["진료비 세부내역서", "비급여 항목이 있을 때 꼭 필요합니다."],
+      ["처방전 또는 약제비 영수증", "약국에서 약을 받은 경우 함께 준비하세요."],
+      ["신분증 사본", "본인 확인용입니다."],
+      ["보험금 청구서", "보험사 양식 또는 앱에서 작성합니다."]
+    ],
+    diagnosis: [
+      ["진단서", "질병코드가 적힌 진단서가 핵심 서류입니다."],
+      ["조직검사 결과지", "암 진단 시 병리검사 결과를 요구하는 경우가 많습니다."],
+      ["신분증 사본", "본인 확인용입니다."],
+      ["보험금 청구서", "보험사 양식 또는 앱에서 작성합니다."],
+      ["통장 사본", "보험금을 받을 계좌 확인용입니다."]
+    ],
+    surgery: [
+      ["수술확인서 또는 진단서", "수술명과 수술일이 적혀 있어야 합니다."],
+      ["진료비 계산서·영수증", "수술 관련 비용 확인용입니다."],
+      ["진료비 세부내역서", "수술 항목 확인에 도움이 됩니다."],
+      ["신분증 사본", "본인 확인용입니다."],
+      ["보험금 청구서", "보험사 양식 또는 앱에서 작성합니다."]
+    ],
+    admission: [
+      ["입·퇴원 확인서", "입원 기간이 적힌 서류입니다."],
+      ["진단서 또는 진료확인서", "입원 사유인 질병·상해를 확인합니다."],
+      ["진료비 계산서·영수증", "입원 비용 확인용입니다."],
+      ["신분증 사본", "본인 확인용입니다."],
+      ["보험금 청구서", "보험사 양식 또는 앱에서 작성합니다."]
+    ]
+  };
+  var claimList = document.getElementById("claimList");
+  function renderClaim(key) {
+    claimList.innerHTML = "";
+    claimDocs[key].forEach(function (doc, i) {
+      var li = document.createElement("li");
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = String(i + 1);
+      var body = document.createElement("span");
+      var strong = document.createElement("strong");
+      strong.textContent = doc[0];
+      var small = document.createElement("small");
+      small.textContent = doc[1];
+      body.appendChild(strong);
+      body.appendChild(small);
+      li.appendChild(mark);
+      li.appendChild(body);
+      claimList.appendChild(li);
+    });
+  }
+  document.querySelectorAll("[data-claim]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll("[data-claim]").forEach(function (t) {
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.setAttribute("aria-selected", "true");
+      renderClaim(tab.getAttribute("data-claim"));
+    });
+  });
+  renderClaim("silson");
+
+  /* ---------- bill photo preview ---------- */
+  var billPhoto = document.getElementById("billPhoto");
+  var photoPreview = document.getElementById("photoPreview");
+  var photoImg = document.getElementById("photoImg");
+  var photoName = document.getElementById("photoName");
+  var photoUrl = null;
+  billPhoto.addEventListener("change", function () {
+    var file = billPhoto.files && billPhoto.files[0];
+    if (!file) return;
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = URL.createObjectURL(file);
+    photoImg.src = photoUrl;
+    photoName.textContent = file.name + " · 이 기기에서만 미리보기로 표시됩니다.";
+    photoPreview.style.display = "block";
+  });
+
+  /* ---------- disease codes (14) ---------- */
+  var codes = [
+    { code: "C16", name: "위암", desc: "일반암 진단비 대상인 경우가 많습니다. 조기 위암도 약관 정의를 확인하세요." },
+    { code: "C18", name: "대장암", desc: "일반암 진단비와 수술비, 항암치료비 보장과 연결됩니다." },
+    { code: "C22", name: "간암", desc: "일반암 진단비 대상이며, 간 질환 이력 고지가 중요합니다." },
+    { code: "C34", name: "폐암", desc: "일반암 진단비 대상입니다. 흡연 이력과 무관하게 진단 기준으로 판단합니다." },
+    { code: "C50", name: "유방암", desc: "일반암 진단비 대상인 경우가 많고, 수술 종류에 따라 수술비가 달라집니다." },
+    { code: "C73", name: "갑상선암", desc: "유사암으로 분류되어 일반암보다 적게 지급되는 경우가 많습니다." },
+    { code: "I61", name: "뇌출혈", desc: "뇌출혈 진단비와 뇌혈관질환 진단비 모두와 연결될 수 있습니다." },
+    { code: "I63", name: "뇌경색", desc: "뇌혈관질환 진단비는 보장하지만, 뇌출혈 진단비만 있는 경우 제외될 수 있습니다." },
+    { code: "I20", name: "협심증", desc: "허혈성심장질환 진단비는 보장하지만, 급성심근경색 진단비만 있는 경우 제외될 수 있습니다." },
+    { code: "I21", name: "급성심근경색", desc: "급성심근경색 진단비와 허혈성심장질환 진단비 모두와 연결될 수 있습니다." },
+    { code: "E11", name: "제2형 당뇨병", desc: "진단비보다는 실손·합병증 보장과 고지 의무가 중요합니다." },
+    { code: "I10", name: "고혈압", desc: "가입 시 고지 대상이며, 뇌·심장 질환 보장과 함께 점검합니다." },
+    { code: "M51", name: "허리디스크 (추간판장애)", desc: "수술 시 수술비, 입원 시 입원일당·실손과 연결됩니다." },
+    { code: "S72", name: "대퇴골 골절", desc: "골절진단비와 수술비, 입원일당이 함께 연결되는 경우가 많습니다." }
+  ];
+  var codeGrid = document.getElementById("codeGrid");
+  var codeSearch = document.getElementById("codeSearch");
+  function renderCodes(keyword) {
+    var kw = (keyword || "").trim().toLowerCase();
+    codeGrid.innerHTML = "";
+    var matched = codes.filter(function (c) {
+      return !kw || c.code.toLowerCase().indexOf(kw) > -1 ||
+        c.name.toLowerCase().indexOf(kw) > -1 || c.desc.indexOf(kw) > -1;
+    });
+    if (!matched.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "검색 결과가 없어요. 코드 앞자리(예: C, I)나 병명 일부로 다시 검색해 보세요.";
+      codeGrid.appendChild(empty);
+      return;
+    }
+    matched.forEach(function (c) {
+      var card = document.createElement("article");
+      card.className = "code-card";
+      var code = document.createElement("span");
+      code.className = "code";
+      code.textContent = c.code;
+      var name = document.createElement("strong");
+      name.textContent = c.name;
+      var desc = document.createElement("p");
+      desc.textContent = c.desc;
+      card.appendChild(code);
+      card.appendChild(name);
+      card.appendChild(desc);
+      codeGrid.appendChild(card);
+    });
+  }
+  codeSearch.addEventListener("input", function () { renderCodes(codeSearch.value); });
+  document.getElementById("codeReset").addEventListener("click", function () {
+    codeSearch.value = "";
+    renderCodes("");
+  });
+  renderCodes("");
+
+  /* ---------- silson calculator ---------- */
+  var silsonRates = {
+    "4": { inCovered: 0.8, inNon: 0.7, outCovered: 0.8, outNon: 0.7, dedCovered: 10000, dedNon: 20000, label: "4세대" },
+    "3": { inCovered: 0.9, inNon: 0.8, outCovered: 0.9, outNon: 0.8, dedCovered: 10000, dedNon: 20000, label: "3세대" },
+    "2": { inCovered: 0.9, inNon: 0.9, outCovered: 0.9, outNon: 0.9, dedCovered: 10000, dedNon: 10000, label: "2세대" }
+  };
+  document.getElementById("silsonForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var type = document.getElementById("silsonType").value;
+    var rate = silsonRates[document.getElementById("silsonGen").value];
+    var covered = num("silsonCovered");
+    var non = num("silsonNonCovered");
+    var result = document.getElementById("silsonResult");
+    if (!covered && !non) {
+      result.querySelector(".value").textContent = "— 원";
+      result.querySelector(".detail").textContent = "급여 본인부담금이나 비급여 금액 중 하나 이상을 입력해 주세요.";
+      return;
+    }
+    var payCovered, payNon, detail;
+    if (type === "in") {
+      payCovered = covered * rate.inCovered;
+      payNon = non * rate.inNon;
+      detail = rate.label + " 입원 기준 급여 " + Math.round(rate.inCovered * 100) +
+        "% · 비급여 " + Math.round(rate.inNon * 100) + "% 보상 비율을 적용했어요.";
+    } else {
+      payCovered = Math.max(0, covered * rate.outCovered - Math.min(rate.dedCovered, covered * rate.outCovered));
+      payNon = Math.max(0, non * rate.outNon - Math.min(rate.dedNon, non * rate.outNon));
+      detail = rate.label + " 통원 기준 보상 비율과 공제금액(급여 " + won(rate.dedCovered) +
+        " · 비급여 " + won(rate.dedNon) + ")을 단순 적용했어요. 실제 공제는 병원 종별·약제비 합산 방식에 따라 달라질 수 있습니다.";
+    }
+    var total = payCovered + payNon;
+    result.querySelector(".value").textContent = "약 " + won(total);
+    result.querySelector(".detail").textContent =
+      "급여 부분 약 " + won(payCovered) + " + 비급여 부분 약 " + won(payNon) + "\n" + detail;
+  });
+
+  /* ---------- diagnosis / surgery calculator ---------- */
+  document.getElementById("diagForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var diagMan = num("diagAmount");
+    var diagRate = parseFloat(document.getElementById("diagRate").value);
+    var surgMan = num("surgAmount");
+    var surgRate = parseFloat(document.getElementById("surgClass").value);
+    var result = document.getElementById("diagResult");
+    var diagPay = diagMan * 10000 * diagRate;
+    var surgPay = surgMan * 10000 * surgRate;
+    if (!diagPay && !surgPay) {
+      result.querySelector(".value").textContent = "— 원";
+      result.querySelector(".detail").textContent = "진단비 가입금액이나 수술비 기준금액을 입력하고, 진단 구분·수술 종류를 선택해 주세요.";
+      return;
+    }
+    result.querySelector(".value").textContent = "약 " + won(diagPay + surgPay);
+    result.querySelector(".detail").textContent =
+      "진단비 약 " + won(diagPay) + " + 수술비 약 " + won(surgPay) +
+      "\n수술 종류별 지급 비율은 보험사·상품마다 다르므로, 증권과 약관의 수술 분류표를 함께 확인해 주세요.";
+  });
+
+  /* ---------- car insurance copy ---------- */
+  document.getElementById("copyCar").addEventListener("click", function () {
+    var lines = ["[IEUM 자동차보험 비교 상담]"];
+    var model = document.getElementById("carModel").value.trim();
+    var year = document.getElementById("carYear").value.trim();
+    if (model) lines.push("차종: " + model + (year ? " (" + year + "년식)" : ""));
+    lines.push("운전자 연령 한정: " + document.getElementById("carAge").value);
+    lines.push("연간 주행거리: " + document.getElementById("carKm").value);
+    var renew = document.getElementById("carRenew").value.trim();
+    if (renew) lines.push("갱신 예정 시기: " + renew);
+    lines.push("보험사별 비교 견적을 부탁드립니다.");
+    copyText(lines.join("\n"), "자동차보험 비교 상담 문구를 복사했어요.");
+  });
+})();
+</script>
+</body>
+</html>
