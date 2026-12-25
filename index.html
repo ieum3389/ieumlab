@@ -403,17 +403,6 @@
     border-radius:50%;display:inline-block;animation:codespin .8s linear infinite;
   }
   @keyframes codespin{to{transform:rotate(360deg)}}
-  .code-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-  .code-chip{
-    -webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;
-    padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);
-    color:var(--body);font-size:13px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
-    transition:background .15s,border-color .15s,color .15s;
-  }
-  .code-chip small{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.02em}
-  .code-chip:hover{border-color:var(--bd-gold);background:var(--gold-pale);color:var(--gold-ink)}
-  .code-chip[aria-pressed="true"]{border-color:var(--bd-gold);background:var(--gold-pale);color:var(--gold-ink)}
-  .code-chip[aria-pressed="true"] small{color:var(--gold-ink)}
   .code-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px}
   .code-tools select{
     min-height:42px;max-width:100%;min-width:0;padding:8px 34px 8px 14px;border:1px solid var(--line);
@@ -602,8 +591,6 @@
     .code-card .code-hint{font-size:11.5px;margin-top:8px}
     .code-card .code-alias{font-size:11px}
     .code-card .code-cat{font-size:10.5px;padding:1px 8px}
-    .code-chip{font-size:12px;padding:5px 10px;min-height:34px;gap:4px}
-    .code-chip small{font-size:10.5px}
     .code-status,.code-summary{font-size:12px}
     .code-tools select{font-size:12.5px;min-height:40px}
     .code-foot{padding:12px 13px;font-size:11.5px}
@@ -816,7 +803,6 @@
         <button class="btn btn-soft" type="button" id="codeReset">전체 보기</button>
       </div>
       <p class="code-status" id="codeStatus" aria-live="polite"></p>
-      <div class="code-chips" id="codeChips" aria-label="인기 질병코드 검색"></div>
       <div class="code-tools">
         <select id="codeCat" aria-label="질병 분류 카테고리 필터"></select>
         <span class="code-summary" id="codeSummary" aria-live="polite"></span>
@@ -1745,7 +1731,6 @@
   var codeGrid = document.getElementById("codeGrid");
   var codeSearch = document.getElementById("codeSearch");
   var codeStatus = document.getElementById("codeStatus");
-  var codeChips = document.getElementById("codeChips");
   var codeCat = document.getElementById("codeCat");
   var codeSummary = document.getElementById("codeSummary");
   var codeDisclaimer = document.getElementById("codeDisclaimer");
@@ -1828,7 +1813,6 @@
       kcdData = buildLegacyKcd();
       kcdState = "fallback";
       renderCodeCatOptions();
-      renderCodeChips();
       renderCodeStatus();
       renderCodeFooter();
       var resFallback = renderCodes();
@@ -1847,7 +1831,6 @@
           kcdData = normalizeKcd(data);
           kcdState = "ready";
           renderCodeCatOptions();
-          renderCodeChips();
           renderCodeStatus();
           renderCodeFooter();
           var resReady = renderCodes();
@@ -1884,35 +1867,6 @@
         : "출처 · " + d.sourceLine;
     }
   }
-  function renderCodeChips() {
-    if (!codeChips) return;
-    var d = currentKcd();
-    var pop = d.popular && d.popular.length ? d.popular : LEGACY_POPULAR;
-    codeChips.innerHTML = "";
-    pop.forEach(function (p) {
-      var code = String(p[0] || "");
-      var label = String(p[1] || code);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "code-chip";
-      btn.setAttribute("data-code", code);
-      btn.setAttribute("data-label", label);
-      btn.setAttribute("aria-pressed", "false");
-      var span = document.createElement("span");
-      span.textContent = label;
-      var small = document.createElement("small");
-      small.textContent = code;
-      btn.appendChild(span);
-      btn.appendChild(small);
-      btn.addEventListener("click", function () {
-        codeSearch.value = label;
-        codeOpenCode = "";
-        var res = renderCodes();
-        setCodeContext(codeSearch.value, res.top, res.total);
-      });
-      codeChips.appendChild(btn);
-    });
-  }
   function renderCodeCatOptions() {
     if (!codeCat) return;
     var d = currentKcd();
@@ -1931,14 +1885,6 @@
     });
     codeCat.value = prev;
     if (codeCat.value !== prev) { codeCat.value = ""; codeCatFilter = ""; }
-  }
-  function syncCodeChipPressed(qTrim) {
-    if (!codeChips) return;
-    var qL = (qTrim || "").toLowerCase();
-    Array.prototype.forEach.call(codeChips.querySelectorAll(".code-chip"), function (b) {
-      var on = !!qL && (b.getAttribute("data-label").toLowerCase() === qL || b.getAttribute("data-code").toLowerCase() === qL);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
   }
   function popularCodeItems(d) {
     if (!d.byKey) {
@@ -2184,7 +2130,6 @@
           : "검색 결과가 없어요. 코드 앞자리(예: C, I)나 병명 일부로 다시 검색해 보세요.";
         codeGrid.appendChild(empty);
         if (codeSummary) codeSummary.textContent = "";
-        syncCodeChipPressed(qTrim);
         return { total: 0, top: [] };
       }
       summary = total > KCD_PAGE_SIZE
@@ -2197,7 +2142,6 @@
       codeGrid.appendChild(createCodeCard(h.it, qL));
     });
     if (codeSummary) codeSummary.textContent = summary;
-    syncCodeChipPressed(qTrim);
     return { total: total, top: list.slice(0, 3).map(function (h) { return h.it; }) };
   }
   function setCodeContext(keyword, matched, total) {
@@ -2236,7 +2180,6 @@
   });
 
   renderCodeCatOptions();
-  renderCodeChips();
   renderCodeStatus();
   renderCodeFooter();
   renderCodes();
