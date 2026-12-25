@@ -13,6 +13,7 @@
   /* 프라임에셋 IEUM지사 톤 — ① 클린 웜 화이트 (웜 화이트 바탕 + 화이트 히어로 + 엔틱 골드 + 에스프레소 포인트) */
   :root{
     color-scheme:light;
+    --header-h:65px;             /* 고정 헤더 높이 — JS가 실제 높이로 다시 맞춘다 */
     --white:#FFFFFF;
     --bg:#FDFCFB;             /* 페이지 바탕 — 클린 웜 화이트 */
     --bg-2:#FAF8F4;           /* 섹션 보조 바탕 */
@@ -107,7 +108,8 @@
   /* ---------- SPA view switch ---------- */
   [hidden]{display:none !important}
   .view-bar{
-    background:rgba(255,255,255,.96);border-bottom:1px solid #EAE2D6;
+    position:sticky;top:var(--header-h,65px);z-index:45;
+    background:rgba(255,255,255,.97);border-bottom:1px solid #EAE2D6;
     -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
   }
   .view-bar-inner{display:flex;align-items:center;gap:12px;padding:10px 0;min-width:0}
@@ -132,7 +134,7 @@
     border:1px solid #E7DFD2;border-radius:28px;
     box-shadow:0 8px 28px rgba(45,34,27,.05);
   }
-  .hero-eyebrow{color:#9F7836;letter-spacing:.3em;font-size:12px;font-weight:700;margin:0 0 16px}
+  .hero-eyebrow{color:#9F7836;letter-spacing:.3em;font-size:12px;font-weight:700;margin:0 0 10px}
   .hero h1{
     font-family:var(--font-sans);font-weight:800;letter-spacing:-.03em;
     font-size:clamp(30px,4.6vw,48px);line-height:1.32;margin:0 0 14px;max-width:820px;color:#241C17;
@@ -140,10 +142,10 @@
   }
   .hero h1 em{font-style:normal;color:#9F7836}
   .hero-sub{max-width:660px;color:#5B4F46;font-size:16px;margin:0 0 18px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .hero-meta span{
     border:1px solid #E7DFD2;background:#FAF8F4;color:#4A3E35;border-radius:999px;
-    padding:6px 14px;font-size:13px;
+    padding:6px 14px;font-size:13px;white-space:nowrap;
   }
   .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .hero-actions .btn{flex:1 1 0;min-width:150px}
@@ -295,14 +297,46 @@
   }
   .q-chip:hover{border-color:var(--gold);color:var(--gold-ink,#9F7836);background:var(--gold-pale)}
   .q-chip[aria-pressed="true"]{background:var(--green);color:#FFFFFF;border-color:var(--green);font-weight:700}
-  .answer-box{
-    position:relative;background:var(--gold-pale);border:1px solid #E7DFD2;
-    border-radius:6px 20px 20px 20px;padding:20px 22px 20px 24px;
-    box-shadow:inset 3px 0 0 #9F7836,0 10px 26px -22px rgba(45,34,27,.38);
+  .chat-log{
+    display:flex;flex-direction:column;gap:14px;
+    background:#FAF8F4;border:1px solid #E7DFD2;border-radius:18px;
+    padding:18px 16px;max-height:440px;overflow-y:auto;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   }
-  .answer-box h3{margin:0 0 10px;font-family:var(--font-sans);font-size:16.5px;font-weight:800;color:var(--green-deep);letter-spacing:-.02em}
-  .answer-box p{margin:0 0 10px;font-size:15px;color:var(--text)}
-  .answer-box p:last-child{margin-bottom:0}
+  .chat-msg{display:flex;flex-direction:column;max-width:88%;min-width:0}
+  .chat-msg.ai{align-self:flex-start;align-items:flex-start}
+  .chat-msg.user{align-self:flex-end;align-items:flex-end}
+  .chat-who{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#9F7836;margin:0 2px 5px}
+  .chat-msg.user .chat-who{color:#7A6A5C}
+  .chat-bubble{
+    font-size:14.5px;line-height:1.62;padding:12px 15px;border-radius:16px;
+    white-space:pre-line;overflow-wrap:anywhere;word-break:break-word;
+  }
+  .chat-msg.ai .chat-bubble{
+    background:#FCF8EE;border:1px solid #E5D3AD;color:#2D221B;
+    border-radius:6px 16px 16px 16px;
+  }
+  .chat-msg.user .chat-bubble{
+    background:#3B2B23;border:1px solid #3B2B23;color:#FFFFFF;font-weight:600;
+    border-radius:16px 6px 16px 16px;
+  }
+  .chat-cta{
+    display:inline-flex;align-items:center;gap:4px;margin-top:8px;
+    border:1px solid #9F7836;background:#FFFFFF;color:#8A6524;
+    border-radius:999px;padding:8px 14px;min-height:36px;
+    font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.2;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chat-cta:hover{background:#9F7836;color:#FFFFFF;border-color:#9F7836}
+  .chat-form{display:flex;align-items:stretch;gap:8px;margin-top:14px}
+  .chat-form input{
+    flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;min-height:48px;font-size:14.5px;background:#FFFFFF;color:#2D221B;
+    font-family:inherit;letter-spacing:-.01em;
+  }
+  .chat-form input::placeholder{color:#9A8B7C}
+  .chat-form input:focus{outline:none;border-color:#9F7836;box-shadow:0 0 0 3px rgba(159,120,54,.14)}
+  .chat-form .btn{flex:0 0 auto;padding:12px 18px;font-size:14.5px;white-space:nowrap;box-shadow:none}
 
   /* ---------- tabs / lists ---------- */
   .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -477,7 +511,8 @@
     .hero{padding:28px 0 20px}
     .hero h1{font-size:clamp(27px,7.6vw,34px);line-height:1.36}
     .hero-sub{font-size:15px}
-    .hero-meta span{font-size:12px;padding:5px 11px}
+    .hero-meta{gap:5px}
+    .hero-meta span{font-size:11.5px;padding:4px 9px;letter-spacing:-.02em}
     .brand-text strong{font-size:14px}
     .brand-text span{font-size:8px;letter-spacing:.12em}
     .brand-mark{width:36px;height:36px;flex:0 0 36px}
@@ -505,6 +540,12 @@
     .calc-result{padding:18px 18px}
     .check-list li{padding:12px 13px;font-size:14px}
     .q-chip{font-size:13px}
+    .chat-log{padding:14px 12px;max-height:420px;gap:12px}
+    .chat-msg{max-width:92%}
+    .chat-bubble{font-size:14px;padding:11px 13px}
+    .chat-form{gap:6px}
+    .chat-form input{font-size:14px;padding:11px 12px}
+    .chat-form .btn{padding:11px 14px;font-size:14px}
     footer{padding-bottom:104px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -554,16 +595,16 @@
   <div class="hero" data-views="home">
     <div class="wrap">
       <p class="hero-eyebrow">IEUM INSURANCE GUIDE</p>
-      <h1>내 보험, 이제는 <em>AI와 내가 직접</em><br />이해하고 설계하는 시간</h1>
-      <p class="hero-sub">
-        가입만 하고 잊어버린 보험이 아니라, 내가 이해하고 직접 골라 설계하는 보험.
-        보장 확인부터 예상 보험금 계산, 청구 서류까지 한곳에서 차근차근 확인해 보세요.
-      </p>
       <div class="hero-meta">
         <span>프라임에셋 255본부</span>
         <span>IEUM지사</span>
         <span>AI 보험 가이드 데모</span>
       </div>
+      <h1>내 보험, 이제는 <em>AI와 내가 직접</em><br />이해하고 설계하는 시간</h1>
+      <p class="hero-sub">
+        가입만 하고 잊어버린 보험이 아니라, 내가 이해하고 직접 골라 설계하는 보험.
+        보장 확인부터 예상 보험금 계산, 청구 서류까지 한곳에서 차근차근 확인해 보세요.
+      </p>
 
       <!-- ===================== SHORTCUTS (2x3) ===================== -->
       <div class="shortcuts">
@@ -645,10 +686,16 @@
       </div>
       <div class="panel">
         <div class="q-grid" id="questionGrid"></div>
-        <div class="answer-box" id="answerBox" aria-live="polite">
-          <h3>질문을 선택해 주세요</h3>
-          <p>위 추천질문 중 궁금한 것을 누르면 이곳에 답변이 표시됩니다.</p>
+        <div class="chat-log" id="answerBox" role="log" aria-live="polite" aria-label="AI 보험 기초상담 대화">
+          <div class="chat-msg ai">
+            <span class="chat-who">AI 기초상담</span>
+            <div class="chat-bubble">안녕하세요, IEUM AI 보험 기초상담이에요. 위 추천질문을 누르거나 아래에 궁금한 내용을 직접 입력해 주세요. 보험 기초 상식 기준으로 먼저 안내해 드리고, 내 상황에 맞는 정확한 답은 상담에서 함께 확인해 드려요.</div>
+          </div>
         </div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input type="text" id="chatInput" maxlength="200" placeholder="궁금한 내용을 직접 물어보세요. 예) 도수치료 실비 청구 서류" aria-label="AI 보험 기초상담 질문 입력" />
+          <button class="btn btn-gold" type="submit" id="chatSend">질문 보내기</button>
+        </form>
         <p class="note" style="margin-top:14px">기초상담 답변은 일반적인 안내이며, 가입한 상품의 약관이 최종 기준입니다.</p>
       </div>
     </div>
@@ -934,7 +981,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">DEVELOPMENT PLAN</p>
-        <h2>발전 계획</h2>
+        <h2>다음 기능 미리보기</h2>
         <p>IEUM AI 보험 가이드는 고객이 스스로 이해하고 설계하는 경험을 단계적으로 넓혀갑니다.</p>
       </div>
       <div class="roadmap">
@@ -1002,7 +1049,7 @@
   </section>
 
   <!-- ===================== INQUIRY ===================== -->
-  <section class="block" id="inquiry">
+  <section class="block" id="inquiry" data-views="photo calc policy car codes ai design claim roadmap" hidden>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">CUSTOMER INQUIRY</p>
@@ -1013,7 +1060,7 @@
         <form class="panel" id="inquiryForm" autocomplete="off">
           <div class="field">
             <label for="inqName">이름</label>
-            <input type="text" id="inqName" placeholder="예) 김지아" />
+            <input type="text" id="inqName" placeholder="예) 김보험" />
           </div>
           <div class="field">
             <label for="inqTopic">문의 주제</label>
@@ -1059,8 +1106,8 @@
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <div class="contact-band" id="contact">
+  <!-- ===================== CONTACT (홈·개인정보 안내에서만 표시, 문의 섹션이 있는 뷰에서는 숨김) ===================== -->
+  <div class="contact-band" id="contact" data-views="home privacy" hidden>
     <div class="wrap">
       <h2>궁금한 점이 있으면<br />편한 방법으로 연락 주세요</h2>
       <p>프라임에셋 255본부 IEUM지사가 내 보험을 이해하고 설계하는 과정을 함께합니다. 상담은 부담 없이, 이해가 먼저입니다.</p>
@@ -1096,7 +1143,7 @@
       </div>
     </div>
     <nav class="footer-links" aria-label="안내 페이지">
-      <a href="#roadmap">발전 계획</a>
+      <a href="#roadmap">다음 기능 미리보기</a>
       <a href="#privacy">개인정보 안내</a>
     </nav>
     <span>이 페이지는 IEUM AI 보험 가이드 데모입니다. 계산 결과와 안내는 참고용이며, 실제 보장 내용과 지급 여부는 가입한 상품의 약관과 보험사 심사를 기준으로 합니다.</span>
@@ -1338,6 +1385,136 @@
   ];
   var questionGrid = document.getElementById("questionGrid");
   var answerBox = document.getElementById("answerBox");
+  var chatForm = document.getElementById("chatForm");
+  var chatInput = document.getElementById("chatInput");
+
+  /* 직접 입력한 질문에 답하는 키워드 기초 답변 (일반적인 안내 · 가입한 상품의 약관이 최종 기준) */
+  var chatTopics = [
+    { label: "실손의료비",
+      kws: ["실손", "실비", "급여", "비급여", "도수", "mri"],
+      ans: [
+        "실손의료비는 병원비 중 내가 실제로 낸 급여 본인부담금과 비급여 금액을 약관의 보상 비율과 한도에 따라 보장하는 보험입니다.",
+        "도수치료·체외충격파·증식치료, 비급여 주사료, MRI 등은 실손 세대(1~4세대)와 가입 시기에 따라 보장 한도·본인부담률·공제금액이 달라요. 증권의 해당 특약과 갱신 여부를 함께 확인해 보세요."
+      ] },
+    { label: "수술비",
+      kws: ["수술", "종수술", "1종", "2종", "3종", "4종", "5종"],
+      ans: [
+        "수술비는 약관의 수술 분류표에 따라 1~5종으로 나뉘고, 종류마다 지급 금액이 달라집니다. 같은 수술이라도 보험사·상품마다 분류가 다를 수 있어요.",
+        "청구할 때는 수술명과 수술일이 적힌 수술확인서나 진단서를 준비하면 확인이 빠릅니다. 내 수술이 몇 종에 해당하는지는 증권의 수술 분류표로 확인해 드려요."
+      ] },
+    { label: "진단비",
+      kws: ["진단비", "암", "뇌", "심장", "허혈성", "유사암"],
+      ans: [
+        "진단비는 암·뇌혈관질환·허혈성심장질환처럼 큰 병으로 진단 확정을 받으면 약정한 금액을 한 번에 지급하는 보장입니다.",
+        "유사암(갑상선암·제자리암 등)은 일반암보다 적게 지급되는 경우가 많고, 뇌혈관질환은 뇌출혈·뇌경색 포함 여부, 심장질환은 급성심근경색만인지 협심증까지인지에 따라 보장 범위가 달라요. 가입 시점과 약관 정의를 꼭 확인해 보세요."
+      ] },
+    { label: "입원·일당",
+      kws: ["입원", "일당", "간병", "응급실"],
+      ans: [
+        "입원일당은 입원한 날 수만큼 정해진 금액을 지급하고, 간병인사용일당은 간병인을 실제로 사용한 경우 따로 청구하는 보장입니다.",
+        "응급실 내원은 보통 실손의료비(통원)로 청구하고, 입원으로 이어지면 입원일당·간병비 보장도 함께 확인할 수 있어요. 입·퇴원 확인서와 진료비 영수증을 챙겨 두세요."
+      ] },
+    { label: "청구 서류",
+      kws: ["청구", "서류", "영수증", "세부내역", "진단서", "소견서"],
+      ans: [
+        "보험금 청구 서류는 청구 종류마다 조금씩 달라요. 실손은 진료비 계산서·영수증과 세부내역서, 진단비는 질병코드가 적힌 진단서, 수술비는 수술확인서가 기본입니다.",
+        "보험금 청구권은 통상 3년이 지나면 소멸시효가 완성되니, 병원에 다녀온 지 오래됐다면 서둘러 확인해 보세요. 이 페이지의 '보험금 청구 필요서류'에서 종류별 서류를 볼 수 있어요."
+      ] },
+    { label: "갱신·보험료",
+      kws: ["갱신", "비갱신", "보험료", "해지", "리모델링", "감액", "면책"],
+      ans: [
+        "갱신형은 갱신 때마다 보험료가 오를 수 있고, 비갱신형은 시작 보험료가 높은 대신 납입 기간 동안 보험료가 그대로입니다.",
+        "해지·감액·리모델링 전에는 기존 보장의 만기와 해지환급금, 건강 상태가 바뀌었을 때 새로 가입할 수 있는지를 먼저 확인해야 해요. 면책 기간과 감액 지급 기간은 상품마다 달라서 약관 확인이 필요합니다."
+      ] },
+    { label: "자동차·운전자",
+      kws: ["자동차", "운전자", "사고", "대인", "대물"],
+      ans: [
+        "자동차보험은 상대방의 피해(대인·대물)와 내 차의 손해를 보장하는 의무보험이고, 운전자보험은 형사합의금·벌금·변호사선임비용처럼 운전자 본인의 법적 비용을 보장합니다.",
+        "갱신 때는 대인·대물 한도, 자기신체사고와 자동차상해 중 무엇인지, 주행거리·블랙박스 등 할인 특약을 함께 비교해 보세요. 차량번호와 주민등록번호는 상담이 확정된 뒤 안전한 경로로만 안내받아요."
+      ] },
+    { label: "치아·치매·어린이·화재",
+      kws: ["치아", "치매", "어린이", "태아", "화재", "일상생활배상", "생활배상"],
+      ans: [
+        "치아보험은 임플란트·크라운·브리지 같은 보철 치료를, 치매보험은 치매 진단 단계에 따라 목돈이나 간병비를 보장합니다.",
+        "어린이보험·태아보험은 어릴수록 보험료가 낮고 보장 기간을 길게 잡기 좋으며, 화재·일상생활배상책임은 집 화재와 생활 중 타인에게 입힌 손해를 보장합니다. 가입 가능 시기와 보장 한도는 상품마다 달라요."
+      ] }
+  ];
+  var chatFallback = "정확한 보장은 가입하신 증권·약관 확인이 필요해요. 아래 문의내용 정리에 질문을 담아 두었으니 카톡·문자로 바로 보내 주시면 확인해 드릴게요!";
+
+  function matchChatTopics(text) {
+    var q = (text || "").toLowerCase();
+    var scored = [];
+    chatTopics.forEach(function (t, i) {
+      var hits = 0;
+      t.kws.forEach(function (k) { if (q.indexOf(k) !== -1) hits++; });
+      if (hits > 0) scored.push({ idx: i, hits: hits, t: t });
+    });
+    scored.sort(function (a, b) { return b.hits - a.hits || a.idx - b.idx; });
+    return scored.slice(0, 2).map(function (s) { return s.t; });
+  }
+  function answerForQuestion(text) {
+    var matched = matchChatTopics(text);
+    if (!matched.length) return [chatFallback];
+    var out = [];
+    matched.forEach(function (t) { out = out.concat(t.ans); });
+    return out;
+  }
+
+  function scrollChatToEnd() {
+    if (answerBox) answerBox.scrollTop = answerBox.scrollHeight;
+  }
+  function addChatMsg(who, text, withCta) {
+    var row = document.createElement("div");
+    row.className = "chat-msg " + (who === "user" ? "user" : "ai");
+    var label = document.createElement("span");
+    label.className = "chat-who";
+    label.textContent = who === "user" ? "나" : "AI 기초상담";
+    var bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = text;
+    row.appendChild(label);
+    row.appendChild(bubble);
+    if (withCta) {
+      var cta = document.createElement("a");
+      cta.className = "chat-cta";
+      cta.href = "#inquiry";
+      cta.textContent = "이 질문으로 상담 문의하기 →";
+      row.appendChild(cta);
+    }
+    answerBox.appendChild(row);
+    scrollChatToEnd();
+    return row;
+  }
+
+  /* 최근 AI 질문(최대 3개)을 하단 문의내용 정리에 자동 반영 — 사용자가 직접 고친 문의 내용은 덮어쓰지 않는다 */
+  var aiRecent = [];
+  function aiInquiryMessage() {
+    if (aiRecent.length === 1) {
+      return "[AI 상담 질문] " + aiRecent[0] + "\n답변을 보고 내 상황 기준으로 더 확인하고 싶어요.";
+    }
+    var lines = ["[AI 상담 질문]"];
+    aiRecent.forEach(function (q, i) { lines.push((i + 1) + ". " + q); });
+    lines.push("답변을 보고 내 상황 기준으로 더 확인하고 싶어요.");
+    return lines.join("\n");
+  }
+  function rememberAiQuestion(q) {
+    var t = (q || "").replace(/\s+/g, " ").trim();
+    if (!t) return;
+    var at = aiRecent.indexOf(t);
+    if (at !== -1) aiRecent.splice(at, 1);
+    aiRecent.push(t);
+    if (aiRecent.length > 3) aiRecent.shift();
+    setInquiryContext("내 보험 보장 점검", aiInquiryMessage());
+  }
+  function askAi(question) {
+    var q = (question || "").replace(/\s+/g, " ").trim();
+    if (!q) return false;
+    addChatMsg("user", q);
+    addChatMsg("ai", answerForQuestion(q).join("\n"), true);
+    rememberAiQuestion(q);
+    return true;
+  }
+
   qa.forEach(function (item) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -1349,20 +1526,23 @@
         c.setAttribute("aria-pressed", "false");
       });
       btn.setAttribute("aria-pressed", "true");
-      answerBox.innerHTML = "";
-      var h = document.createElement("h3");
-      h.textContent = item.q;
-      answerBox.appendChild(h);
-      item.a.forEach(function (para) {
-        var p = document.createElement("p");
-        p.textContent = para;
-        answerBox.appendChild(p);
-      });
-      setInquiryContext("내 보험 보장 점검",
-        "[AI 상담 질문] " + item.q + "\n답변을 보고 내 상황 기준으로 더 확인하고 싶어요.");
+      addChatMsg("user", item.q);
+      addChatMsg("ai", item.a.join("\n"), true);
+      rememberAiQuestion(item.q);
     });
     questionGrid.appendChild(btn);
   });
+  if (chatForm && chatInput) {
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (askAi(chatInput.value)) {
+        chatInput.value = "";
+      } else {
+        chatInput.focus();
+        toast("궁금한 내용을 입력해 주세요.");
+      }
+    });
+  }
 
   /* ---------- claim documents ---------- */
   var claimDocs = {
@@ -1631,7 +1811,7 @@
     ai: "AI상담",
     design: "내보험 직접 설계",
     claim: "보험금 청구 필요서류",
-    roadmap: "발전 계획",
+    roadmap: "다음 기능 미리보기",
     privacy: "개인정보 안내"
   };
   var baseTitle = "IEUM AI 보험 가이드";
@@ -1640,6 +1820,20 @@
   var viewTitle = document.getElementById("viewTitle");
   var currentView = "home";
 
+  /* 헤더 높이를 재서 sticky 뷰 바(top:var(--header-h))와 스크롤 여백이 헤더 높이를 그대로 따라가게 한다 */
+  var siteHeader = document.querySelector(".site-header");
+  function syncHeaderHeight() {
+    if (siteHeader) document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
+  }
+  function stickyOffset() {
+    var off = siteHeader ? siteHeader.offsetHeight : 65;
+    if (viewBar && !viewBar.hidden) off += viewBar.offsetHeight;
+    return off + 7;
+  }
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+  if (window.ResizeObserver && siteHeader) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+
   function scrollInstant(y) {
     var root = document.documentElement;
     root.style.scrollBehavior = "auto";
@@ -1647,6 +1841,31 @@
     catch (e) { window.scrollTo(0, y); }
     setTimeout(function () { root.style.scrollBehavior = ""; }, 0);
   }
+  /* #inquiry가 숨겨진 화면(홈·개인정보 안내)에서는 문의하기 링크가 하단 연락 밴드(#contact)로 부드럽게 스크롤된다 */
+  function scrollToContact() {
+    var contact = document.getElementById("contact");
+    if (!contact || contact.offsetParent === null) return;
+    var y = Math.max(0, contact.getBoundingClientRect().top + window.pageYOffset - stickyOffset());
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      scrollInstant(y);
+      return;
+    }
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  /* 뷰에 들어오면 하단 문의 주제를 그 뷰에 맞는 기본값으로 맞춘다 (사용자가 고친 선택은 다음 뷰 전환까지 유지) */
+  var viewTopicMap = {
+    home: "내 보험 보장 점검",
+    photo: "병원비 보험금 확인",
+    calc: "병원비 보험금 확인",
+    claim: "병원비 보험금 확인",
+    policy: "가입증권 한 장 정리",
+    car: "자동차보험 비교",
+    codes: "질병코드 보장 확인",
+    ai: "내 보험 보장 점검",
+    design: "새 보험 설계 상담",
+    roadmap: "내 보험 보장 점검",
+    privacy: "내 보험 보장 점검"
+  };
   function showView(name) {
     var changed = currentView !== name;
     currentView = name;
@@ -1658,6 +1877,12 @@
     if (viewTitle) viewTitle.textContent = viewTitles[name] || "";
     document.title = name === "home" ? baseTitle : viewTitles[name] + " · " + baseTitle;
     document.body.setAttribute("data-view", name);
+    var topic = viewTopicMap[name];
+    if (topic && inqTopic) {
+      inqTopic.value = topic;
+      if (inqTopic.value !== topic) inqTopic.value = "기타 문의";
+      renderInquiry();
+    }
     if (changed) {
       scrollInstant(0);
       requestAnimationFrame(function () { scrollInstant(0); });
@@ -1674,11 +1899,19 @@
       return;
     }
     if (!h) { showView("home"); return; }
+    if (h === "inquiry") {
+      var inqEl = document.getElementById("inquiry");
+      if (inqEl && inqEl.hidden) {
+        if (!document.body.getAttribute("data-view")) showView("home");
+        scrollToContact();
+        return;
+      }
+    }
     var target = document.getElementById(h);
     if (target) {
       if (!document.body.getAttribute("data-view")) showView("home");
       if (h === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      var y = target.getBoundingClientRect().top + window.pageYOffset - 72;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
       scrollInstant(Math.max(0, y));
       return;
     }
@@ -1693,6 +1926,16 @@
     if (!href || href === "#") return;
     var id = href.slice(1);
     try { id = decodeURIComponent(id); } catch (err) { id = href.slice(1); }
+    /* 홈처럼 #inquiry가 숨겨진 화면에서는 헛스크롤 대신 하단 연락 밴드로 안내한다 */
+    if (id === "inquiry") {
+      var inqTarget = document.getElementById("inquiry");
+      if (inqTarget && inqTarget.hidden) {
+        e.preventDefault();
+        scrollToContact();
+        return;
+      }
+      return;
+    }
     if (!viewTitles.hasOwnProperty(id)) return;
     e.preventDefault();
     if (location.hash === href) {
