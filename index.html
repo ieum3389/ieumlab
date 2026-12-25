@@ -391,6 +391,75 @@
     border:1px dashed var(--bd-gold-soft);border-radius:16px;background:var(--bg-2);
   }
 
+  /* ---------- disease codes · KCD-9 (v10) ---------- */
+  .code-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+  .code-status:empty{display:none}
+  .code-status .pill{
+    display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;border:1px solid var(--bd-gold-soft);
+    background:var(--gold-pale);color:var(--gold-ink);font-weight:700;font-size:12px;white-space:nowrap;
+  }
+  .code-status .spinner,.code-loading .spinner{
+    width:13px;height:13px;flex:0 0 13px;border:2px solid var(--bd-gold);border-top-color:var(--gold);
+    border-radius:50%;display:inline-block;animation:codespin .8s linear infinite;
+  }
+  @keyframes codespin{to{transform:rotate(360deg)}}
+  .code-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .code-chip{
+    -webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);
+    color:var(--body);font-size:13px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .code-chip small{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.02em}
+  .code-chip:hover{border-color:var(--bd-gold);background:var(--gold-pale);color:var(--gold-ink)}
+  .code-chip[aria-pressed="true"]{border-color:var(--bd-gold);background:var(--gold-pale);color:var(--gold-ink)}
+  .code-chip[aria-pressed="true"] small{color:var(--gold-ink)}
+  .code-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px}
+  .code-tools select{
+    min-height:42px;max-width:100%;min-width:0;padding:8px 34px 8px 14px;border:1px solid var(--line);
+    border-radius:999px;background-color:var(--field);color:var(--heading);font-size:13.5px;font-weight:600;
+    -webkit-appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239E7128' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:11px 7px;
+  }
+  .code-tools select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(45,34,27,.10)}
+  .code-summary{
+    display:inline-flex;align-items:center;max-width:100%;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--bd-gold-soft);background:var(--gold-pale);color:var(--green-deep);
+    font-size:12.5px;font-weight:700;line-height:1.4;
+  }
+  .code-summary:empty{display:none}
+  .code-card{cursor:pointer;transition:border-color .15s,box-shadow .15s;min-width:0}
+  .code-card:hover,.code-card:focus-visible{border-color:var(--bd-gold);box-shadow:var(--shadow-lift)}
+  .code-card.open{grid-column:1/-1;border-color:var(--bd-gold)}
+  .code-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .code-card .code-en{display:block;font-size:12px;color:var(--faint);line-height:1.45;margin:0 0 7px;word-break:break-word;overflow-wrap:anywhere}
+  .code-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .code-card .code-cat{
+    display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;border:1px solid var(--line);
+    background:var(--bg-2);color:var(--green-deep);font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;
+  }
+  .code-card .code-alias{font-size:11.5px;font-weight:600;color:var(--gold-ink);line-height:1.5;word-break:break-word;overflow-wrap:anywhere}
+  .code-hint{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--gold-ink);letter-spacing:-.01em}
+  .code-more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .code-card.open .code-more{display:block}
+  .code-card.open .code-hint{display:none}
+  .code-detail{border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .code-detail.point{background:var(--gold-pale);border:1px solid var(--bd-gold-soft)}
+  .code-detail.caution{background:var(--bg-2);border:1px solid var(--line)}
+  .code-detail.alias{background:var(--bg-2);border:1px solid var(--line)}
+  .code-detail .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-ink);margin:0 0 3px;line-height:1.4}
+  .code-detail.caution .label,.code-detail.alias .label{color:var(--green-deep)}
+  .code-card .code-detail p{margin:0;font-size:13px;color:var(--body);line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+  .code-card .code-inquiry{margin-top:10px;width:100%;min-height:44px;padding:10px 14px;font-size:14px}
+  .code-loading{display:flex;align-items:center;justify-content:center;gap:8px}
+  .code-foot{
+    margin-top:16px;padding:14px 16px;border:1px solid var(--bd-gold-soft);border-radius:14px;
+    background:var(--bg-2);font-size:12px;color:var(--muted);line-height:1.6;
+  }
+  .code-foot p{margin:0}
+  .code-foot .src{margin-top:5px;color:var(--faint);font-size:11.5px;word-break:break-word;overflow-wrap:anywhere}
+
   /* ---------- policy sheet ---------- */
   .policy-sheet{
     background:var(--white);border:1px solid var(--bd-gold-soft);border-radius:18px;overflow:hidden;
@@ -527,6 +596,17 @@
     .code-card .code{font-size:13px;padding:2px 9px}
     .code-card strong{font-size:14.5px;margin:6px 0 4px}
     .code-card p{font-size:12px}
+    .code-card .code-en{font-size:11px;margin-bottom:6px}
+    .code-card .code-detail p{font-size:12.5px}
+    .code-card .code-inquiry{font-size:13.5px}
+    .code-card .code-hint{font-size:11.5px;margin-top:8px}
+    .code-card .code-alias{font-size:11px}
+    .code-card .code-cat{font-size:10.5px;padding:1px 8px}
+    .code-chip{font-size:12px;padding:5px 10px;min-height:34px;gap:4px}
+    .code-chip small{font-size:10.5px}
+    .code-status,.code-summary{font-size:12px}
+    .code-tools select{font-size:12.5px;min-height:40px}
+    .code-foot{padding:12px 13px;font-size:11.5px}
     .panel{padding:18px 16px}
     .policy-rows{font-size:13px}
     .policy-foot{padding:14px 16px;font-size:13px}
@@ -732,11 +812,21 @@
         <p>진단서에 적힌 질병코드나 병명으로 검색해 보세요. 어떤 보장과 연결되는지 기초 정보를 확인할 수 있습니다.</p>
       </div>
       <div class="search-row">
-        <input type="text" id="codeSearch" placeholder="예) C50, 뇌경색, 당뇨, 골절" aria-label="질병코드 또는 병명 검색" />
+        <input type="text" id="codeSearch" placeholder="예) C50, 뇌경색, 당뇨, 골절" aria-label="질병코드 또는 병명 검색" autocomplete="off" />
         <button class="btn btn-soft" type="button" id="codeReset">전체 보기</button>
+      </div>
+      <p class="code-status" id="codeStatus" aria-live="polite"></p>
+      <div class="code-chips" id="codeChips" aria-label="인기 질병코드 검색"></div>
+      <div class="code-tools">
+        <select id="codeCat" aria-label="질병 분류 카테고리 필터"></select>
+        <span class="code-summary" id="codeSummary" aria-live="polite"></span>
       </div>
       <div class="code-grid" id="codeGrid"></div>
       <p class="note" style="margin-top:14px">같은 병명이라도 약관의 보장 정의(예: 유사암, 뇌혈관질환 범위)에 따라 지급 여부가 달라질 수 있어요. 진단서 코드를 들고 상담에서 정확히 확인해 드립니다.</p>
+      <div class="code-foot" id="codeFoot">
+        <p id="codeDisclaimer">이 데이터의 보장 확인 포인트는 일반적인 참고 안내이며, 정확한 보장 여부는 가입한 상품의 약관이 최종 기준입니다.</p>
+        <p class="src" id="codeSource">출처 · KCD-9 · 건강보험심사평가원 상병마스터 2026-03-31 · 통계청 제9차 개정 기준</p>
+      </div>
     </div>
   </section>
 
@@ -1614,78 +1704,542 @@
       "[병원비 사진 확인] 진료비 영수증 사진으로 예상 보험금 확인을 원해요.");
   });
 
-  /* ---------- disease codes (14) ---------- */
-  var codes = [
-    { code: "C16", name: "위암", desc: "일반암 진단비 대상인 경우가 많습니다. 조기 위암도 약관 정의를 확인하세요." },
-    { code: "C18", name: "대장암", desc: "일반암 진단비와 수술비, 항암치료비 보장과 연결됩니다." },
-    { code: "C22", name: "간암", desc: "일반암 진단비 대상이며, 간 질환 이력 고지가 중요합니다." },
-    { code: "C34", name: "폐암", desc: "일반암 진단비 대상입니다. 흡연 이력과 무관하게 진단 기준으로 판단합니다." },
-    { code: "C50", name: "유방암", desc: "일반암 진단비 대상인 경우가 많고, 수술 종류에 따라 수술비가 달라집니다." },
-    { code: "C73", name: "갑상선암", desc: "유사암으로 분류되어 일반암보다 적게 지급되는 경우가 많습니다." },
-    { code: "I61", name: "뇌출혈", desc: "뇌출혈 진단비와 뇌혈관질환 진단비 모두와 연결될 수 있습니다." },
-    { code: "I63", name: "뇌경색", desc: "뇌혈관질환 진단비는 보장하지만, 뇌출혈 진단비만 있는 경우 제외될 수 있습니다." },
-    { code: "I20", name: "협심증", desc: "허혈성심장질환 진단비는 보장하지만, 급성심근경색 진단비만 있는 경우 제외될 수 있습니다." },
-    { code: "I21", name: "급성심근경색", desc: "급성심근경색 진단비와 허혈성심장질환 진단비 모두와 연결될 수 있습니다." },
-    { code: "E11", name: "제2형 당뇨병", desc: "진단비보다는 실손·합병증 보장과 고지 의무가 중요합니다." },
-    { code: "I10", name: "고혈압", desc: "가입 시 고지 대상이며, 뇌·심장 질환 보장과 함께 점검합니다." },
-    { code: "M51", name: "허리디스크 (추간판장애)", desc: "수술 시 수술비, 입원 시 입원일당·실손과 연결됩니다." },
-    { code: "S72", name: "대퇴골 골절", desc: "골절진단비와 수술비, 입원일당이 함께 연결되는 경우가 많습니다." }
+  /* ---------- disease codes · KCD-9 21,277개 (v10) ---------- */
+  var KCD_URL = "./kcd.json";
+  var KCD_PAGE_SIZE = 30;
+  var KCD_DISCLAIMER = "이 데이터의 보장 확인 포인트는 일반적인 참고 안내이며, 정확한 보장 여부는 가입한 상품의 약관이 최종 기준입니다.";
+  var KCD_SOURCE = "KCD-9 · 건강보험심사평가원 상병마스터 2026-03-31 · 통계청 제9차 개정 기준";
+
+  /* 오프라인(HTML 파일로 저장 → fetch 실패)일 때 쓰는 기존 14개 예시 코드 */
+  var LEGACY_POPULAR = [
+    ["C16", "위암"], ["C18", "대장암"], ["C22", "간암"], ["C34", "폐암"], ["C50", "유방암"], ["C73", "갑상선암"],
+    ["I61", "뇌출혈"], ["I63", "뇌경색"], ["I20", "협심증"], ["I21", "급성심근경색"],
+    ["E11", "제2형 당뇨병"], ["I10", "고혈압"], ["M51", "허리디스크"], ["S72", "대퇴골 골절"]
   ];
+  var LEGACY_CAUTION = {
+    "암": "약관상 '암'의 정의와 유사암(갑상선암·전립선암 등) 분류는 상품마다 다릅니다.",
+    "뇌혈관질환": "약관의 '뇌혈관질환' 정의(뇌졸중 범위, 후유증 포함 여부)를 확인하세요.",
+    "허혈성심장질환": "'급성심근경색 진단비'는 I21만 보장하는 등 상품별 범위가 다릅니다.",
+    "당뇨·내분비": "합병증 코드는 별도 담보와 연결될 수 있습니다.",
+    "기타심장/순환계": "선천성 심장질환·판막질환 등은 별도 담보나 면책 조건이 있을 수 있습니다.",
+    "근골격계·디스크": "비수술 보존치료(물리치료·주사)는 담보·실손 조건이 상품마다 다릅니다.",
+    "손상·골절·상해": "상해는 약관의 '재해' 정의(외부 원인)에 해당해야 합니다."
+  };
+  var LEGACY_CODES = [
+    ["C16", "위암", "Malignant neoplasm of stomach", "", "암", "일반암 진단비 대상인 경우가 많습니다. 조기 위암도 약관 정의를 확인하세요."],
+    ["C18", "대장암", "Malignant neoplasm of colon", "", "암", "일반암 진단비와 수술비, 항암치료비 보장과 연결됩니다."],
+    ["C22", "간암", "Malignant neoplasm of liver and intrahepatic bile ducts", "", "암", "일반암 진단비 대상이며, 간 질환 이력 고지가 중요합니다."],
+    ["C34", "폐암", "Malignant neoplasm of bronchus and lung", "", "암", "일반암 진단비 대상입니다. 흡연 이력과 무관하게 진단 기준으로 판단합니다."],
+    ["C50", "유방암", "Malignant neoplasm of breast", "", "암", "일반암 진단비 대상인 경우가 많고, 수술 종류에 따라 수술비가 달라집니다."],
+    ["C73", "갑상선암", "Malignant neoplasm of thyroid gland", "", "암", "유사암으로 분류되어 일반암보다 적게 지급되는 경우가 많습니다."],
+    ["I61", "뇌출혈", "Intracerebral haemorrhage", "", "뇌혈관질환", "뇌출혈 진단비와 뇌혈관질환 진단비 모두와 연결될 수 있습니다."],
+    ["I63", "뇌경색", "Cerebral infarction", "뇌경색증", "뇌혈관질환", "뇌혈관질환 진단비는 보장하지만, 뇌출혈 진단비만 있는 경우 제외될 수 있습니다."],
+    ["I20", "협심증", "Angina pectoris", "", "허혈성심장질환", "허혈성심장질환 진단비는 보장하지만, 급성심근경색 진단비만 있는 경우 제외될 수 있습니다."],
+    ["I21", "급성심근경색", "Acute myocardial infarction", "", "허혈성심장질환", "급성심근경색 진단비와 허혈성심장질환 진단비 모두와 연결될 수 있습니다."],
+    ["E11", "제2형 당뇨병", "Type 2 diabetes mellitus", "", "당뇨·내분비", "진단비보다는 실손·합병증 보장과 고지 의무가 중요합니다."],
+    ["I10", "고혈압", "Essential(primary) hypertension", "고혈압", "기타심장/순환계", "가입 시 고지 대상이며, 뇌·심장 질환 보장과 함께 점검합니다."],
+    ["M51", "허리디스크 (추간판장애)", "Other intervertebral disc disorders", "허리디스크", "근골격계·디스크", "수술 시 수술비, 입원 시 입원일당·실손과 연결됩니다."],
+    ["S72", "대퇴골 골절", "Fracture of femur", "대퇴골골절", "손상·골절·상해", "골절진단비와 수술비, 입원일당이 함께 연결되는 경우가 많습니다."]
+  ];
+
   var codeGrid = document.getElementById("codeGrid");
   var codeSearch = document.getElementById("codeSearch");
-  function renderCodes(keyword) {
-    var kw = (keyword || "").trim().toLowerCase();
-    codeGrid.innerHTML = "";
-    var matched = codes.filter(function (c) {
-      return !kw || c.code.toLowerCase().indexOf(kw) > -1 ||
-        c.name.toLowerCase().indexOf(kw) > -1 || c.desc.indexOf(kw) > -1;
-    });
-    if (!matched.length) {
-      var empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "검색 결과가 없어요. 코드 앞자리(예: C, I)나 병명 일부로 다시 검색해 보세요.";
-      codeGrid.appendChild(empty);
-      return matched;
-    }
-    matched.forEach(function (c) {
-      var card = document.createElement("article");
-      card.className = "code-card";
-      var code = document.createElement("span");
-      code.className = "code";
-      code.textContent = c.code;
-      var name = document.createElement("strong");
-      name.textContent = c.name;
-      var desc = document.createElement("p");
-      desc.textContent = c.desc;
-      card.appendChild(code);
-      card.appendChild(name);
-      card.appendChild(desc);
-      codeGrid.appendChild(card);
-    });
-    return matched;
+  var codeStatus = document.getElementById("codeStatus");
+  var codeChips = document.getElementById("codeChips");
+  var codeCat = document.getElementById("codeCat");
+  var codeSummary = document.getElementById("codeSummary");
+  var codeDisclaimer = document.getElementById("codeDisclaimer");
+  var codeSource = document.getElementById("codeSource");
+
+  var kcdState = "idle";      /* idle → loading → ready | fallback */
+  var kcdData = null;         /* 정규화한 KCD-9 전체 데이터 */
+  var kcdLegacy = null;       /* 오프라인 폴백 데이터 (한 번만 생성) */
+  var codeCatFilter = "";     /* "" 전체 | 카테고리 이름 */
+  var codeOpenCode = "";      /* 펼쳐 둔 카드의 코드 */
+
+  function fmtCount(n) {
+    return Number(n || 0).toLocaleString("ko-KR");
   }
-  function setCodeContext(keyword, matched) {
+  function makeCodeItem(code, ko, en, alias, catName, point, caution) {
+    var aliasStr = alias || "";
+    return {
+      code: String(code || ""),
+      key: String(code || "").replace(/[.\s]/g, "").toUpperCase(),
+      ko: ko || "",
+      koL: String(ko || "").toLowerCase(),
+      en: en || "",
+      enL: String(en || "").toLowerCase(),
+      alias: aliasStr,
+      aliasL: aliasStr.toLowerCase(),
+      aliasList: aliasStr ? aliasStr.split("|") : [],
+      cat: catName || "",
+      point: point || "",
+      caution: caution || ""
+    };
+  }
+  function buildLegacyKcd() {
+    if (kcdLegacy) return kcdLegacy;
+    var cats = [];
+    var seen = {};
+    var items = LEGACY_CODES.map(function (r) {
+      if (!seen[r[4]]) { seen[r[4]] = true; cats.push({ name: r[4], range: "", point: "", caution: LEGACY_CAUTION[r[4]] || "" }); }
+      return makeCodeItem(r[0], r[1], r[2], r[3], r[4], r[5], LEGACY_CAUTION[r[4]] || "");
+    });
+    kcdLegacy = {
+      cats: cats, items: items, popular: LEGACY_POPULAR, total: items.length,
+      disclaimer: KCD_DISCLAIMER, sourceLine: KCD_SOURCE, isFallback: true, byKey: null
+    };
+    return kcdLegacy;
+  }
+  function normalizeKcd(data) {
+    var meta = (data && data.meta) || {};
+    var rawCats = Array.isArray(meta.cats) ? meta.cats : [];
+    var cats = rawCats.map(function (c) {
+      return { name: c.name || "", range: c.range || "", point: c.point || "", caution: c.caution || "" };
+    });
+    var raw = Array.isArray(data && data.items) ? data.items : [];
+    var items = new Array(raw.length);
+    for (var i = 0; i < raw.length; i++) {
+      var r = raw[i];
+      var c = cats[r[3]] || null;
+      items[i] = makeCodeItem(r[0], r[1], r[2], r[4], c ? c.name : "", c ? c.point : "", c ? c.caution : "");
+    }
+    return {
+      cats: cats, items: items,
+      popular: Array.isArray(meta.popular) && meta.popular.length ? meta.popular : LEGACY_POPULAR,
+      total: items.length,
+      disclaimer: meta.disclaimer || KCD_DISCLAIMER,
+      sourceLine: KCD_SOURCE,
+      isFallback: false, byKey: null
+    };
+  }
+  function currentKcd() {
+    return kcdState === "ready" && kcdData ? kcdData : buildLegacyKcd();
+  }
+
+  /* kcd.json 지연 로드 — #codes 화면에 처음 들어올 때 한 번만 불러와 메모리에 캐싱한다 */
+  function ensureKcdLoaded() {
+    if (kcdState !== "idle") return;
+    kcdState = "loading";
+    renderCodeStatus();
+    renderCodes();
+    function fallback() {
+      if (kcdState === "ready" || kcdState === "fallback") return;
+      kcdData = buildLegacyKcd();
+      kcdState = "fallback";
+      renderCodeCatOptions();
+      renderCodeChips();
+      renderCodeStatus();
+      renderCodeFooter();
+      var resFallback = renderCodes();
+      if (codeSearch.value.trim()) setCodeContext(codeSearch.value, resFallback.top, resFallback.total);
+    }
+    /* HTML 파일로 저장해 로컬(file://)에서 연 경우 fetch가 항상 실패하므로 바로 예시 14개로 폴백한다 */
+    if (location.protocol === "file:") { fallback(); return; }
+    try {
+      fetch(KCD_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error("empty kcd.json");
+          kcdData = normalizeKcd(data);
+          kcdState = "ready";
+          renderCodeCatOptions();
+          renderCodeChips();
+          renderCodeStatus();
+          renderCodeFooter();
+          var resReady = renderCodes();
+          if (codeSearch.value.trim()) setCodeContext(codeSearch.value, resReady.top, resReady.total);
+        })
+        .catch(fallback);
+    } catch (e) {
+      fallback();
+    }
+  }
+
+  function renderCodeStatus() {
+    if (!codeStatus) return;
+    if (kcdState === "loading") {
+      codeStatus.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>공식 KCD-9 질병코드 21,277개를 불러오는 중이에요…</span>';
+      return;
+    }
+    if (kcdState === "ready") {
+      codeStatus.innerHTML = '<span class="pill">KCD-9 공식 질병코드</span><span>' + fmtCount(kcdData.total) + '개 연동 완료 · 코드(예: C50.9)나 병명·별칭으로 검색해 보세요.</span>';
+      return;
+    }
+    if (kcdState === "fallback") {
+      codeStatus.innerHTML = '<span class="pill">오프라인 모드</span><span>질병코드 데이터를 불러오지 못해 예시 14개 코드로 보여드려요. 온라인에서 열면 KCD-9 공식 질병코드 21,277개를 검색할 수 있어요.</span>';
+      return;
+    }
+    codeStatus.innerHTML = '<span class="pill">KCD-9 질병코드</span><span>질병코드 보장 확인 화면을 열면 공식 질병코드 21,277개를 불러와요.</span>';
+  }
+  function renderCodeFooter() {
+    var d = currentKcd();
+    if (codeDisclaimer) codeDisclaimer.textContent = d.disclaimer || KCD_DISCLAIMER;
+    if (codeSource) {
+      codeSource.textContent = d.isFallback
+        ? "오프라인 예시 데이터 · KCD-9 기준 예시 14개 코드 (온라인에서 KCD-9 공식 코드 21,277개 검색)"
+        : "출처 · " + d.sourceLine;
+    }
+  }
+  function renderCodeChips() {
+    if (!codeChips) return;
+    var d = currentKcd();
+    var pop = d.popular && d.popular.length ? d.popular : LEGACY_POPULAR;
+    codeChips.innerHTML = "";
+    pop.forEach(function (p) {
+      var code = String(p[0] || "");
+      var label = String(p[1] || code);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-chip";
+      btn.setAttribute("data-code", code);
+      btn.setAttribute("data-label", label);
+      btn.setAttribute("aria-pressed", "false");
+      var span = document.createElement("span");
+      span.textContent = label;
+      var small = document.createElement("small");
+      small.textContent = code;
+      btn.appendChild(span);
+      btn.appendChild(small);
+      btn.addEventListener("click", function () {
+        codeSearch.value = label;
+        codeOpenCode = "";
+        var res = renderCodes();
+        setCodeContext(codeSearch.value, res.top, res.total);
+      });
+      codeChips.appendChild(btn);
+    });
+  }
+  function renderCodeCatOptions() {
+    if (!codeCat) return;
+    var d = currentKcd();
+    var prev = codeCatFilter;
+    codeCat.innerHTML = "";
+    var all = document.createElement("option");
+    all.value = "";
+    all.textContent = "전체 카테고리";
+    codeCat.appendChild(all);
+    d.cats.forEach(function (c) {
+      if (!c.name) return;
+      var opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      codeCat.appendChild(opt);
+    });
+    codeCat.value = prev;
+    if (codeCat.value !== prev) { codeCat.value = ""; codeCatFilter = ""; }
+  }
+  function syncCodeChipPressed(qTrim) {
+    if (!codeChips) return;
+    var qL = (qTrim || "").toLowerCase();
+    Array.prototype.forEach.call(codeChips.querySelectorAll(".code-chip"), function (b) {
+      var on = !!qL && (b.getAttribute("data-label").toLowerCase() === qL || b.getAttribute("data-code").toLowerCase() === qL);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function popularCodeItems(d) {
+    if (!d.byKey) {
+      var map = {};
+      for (var i = 0; i < d.items.length; i++) {
+        if (!map[d.items[i].key]) map[d.items[i].key] = d.items[i];
+      }
+      d.byKey = map;
+    }
+    var out = [];
+    d.popular.forEach(function (p) {
+      var key = String(p[0] || "").replace(/[.\s]/g, "").toUpperCase();
+      var it = d.byKey[key] || null;
+      if (!it) {
+        for (var i = 0; i < d.items.length; i++) {
+          if (d.items[i].key.indexOf(key) === 0) { it = d.items[i]; break; }
+        }
+      }
+      if (it) out.push(it);
+    });
+    return out;
+  }
+  function aliasExact(it, qL) {
+    for (var i = 0; i < it.aliasList.length; i++) {
+      if (it.aliasList[i].trim().toLowerCase() === qL) return true;
+    }
+    return false;
+  }
+  function aliasPrefix(it, qL) {
+    for (var i = 0; i < it.aliasList.length; i++) {
+      if (it.aliasList[i].trim().toLowerCase().indexOf(qL) === 0) return true;
+    }
+    return false;
+  }
+  /* 정렬: 코드 완전일치(0) → 코드 접두 일치(1) → 코드 부분 일치(2) → 병명 완전(3) → 병명 접두(4)
+     → 별칭 완전(5) → 별칭 접두(6) → 병명 포함(7) → 별칭 포함(8) → 영문명 포함(9) */
+  function searchCodeItems(d, query, catName) {
+    var raw = (query || "").trim();
+    var qL = raw.toLowerCase();
+    var qKey = qL.replace(/[.\s]/g, "").toUpperCase();
+    var codeLike = qKey.length > 0 && /^[A-Z0-9]+$/.test(qKey);
+    var items = d.items;
+    var hits = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (catName && it.cat !== catName) continue;
+      var s = 99;
+      if (codeLike) {
+        if (it.key === qKey) s = 0;
+        else if (it.key.indexOf(qKey) === 0) s = 1;
+        else if (qKey.length >= 3 && it.key.indexOf(qKey) > -1) s = 2;
+      }
+      if (s === 99) {
+        if (it.koL === qL) s = 3;
+        else if (it.koL.indexOf(qL) === 0) s = 4;
+        else if (it.alias && aliasExact(it, qL)) s = 5;
+        else if (it.alias && aliasPrefix(it, qL)) s = 6;
+        else if (it.koL.indexOf(qL) > -1) s = 7;
+        else if (it.alias && it.aliasL.indexOf(qL) > -1) s = 8;
+        else if (it.enL && it.enL.indexOf(qL) > -1) s = 9;
+      }
+      if (s < 99) hits.push({ it: it, s: s });
+    }
+    hits.sort(function (a, b) {
+      if (a.s !== b.s) return a.s - b.s;
+      return a.it.code < b.it.code ? -1 : a.it.code > b.it.code ? 1 : 0;
+    });
+    return hits;
+  }
+  function codeDetailBlock(kind, label, text) {
+    var box = document.createElement("div");
+    box.className = "code-detail " + kind;
+    var lb = document.createElement("span");
+    lb.className = "label";
+    lb.textContent = label;
+    var p = document.createElement("p");
+    p.textContent = text;
+    box.appendChild(lb);
+    box.appendChild(p);
+    return box;
+  }
+  function shortAliasText(it, qL) {
+    var list = (it.aliasList || []).map(function (a) { return (a || "").trim(); }).filter(function (a) { return a && a.length <= 24; });
+    if (qL) {
+      list.sort(function (a, b) {
+        return (b.toLowerCase().indexOf(qL) > -1 ? 1 : 0) - (a.toLowerCase().indexOf(qL) > -1 ? 1 : 0);
+      });
+    }
+    return list.slice(0, 3).join(", ");
+  }
+  function longAliasText(it) {
+    var list = (it.aliasList || []).map(function (a) { return (a || "").trim(); }).filter(function (a) { return a && a.length <= 60; });
+    var txt = list.slice(0, 6).join(" · ");
+    if (txt.length > 180) txt = txt.slice(0, 178) + "…";
+    return txt;
+  }
+  function sendCodeToInquiry(it) {
+    var lines = ["[질병코드 보장 확인] " + it.code + " " + it.ko + (it.cat ? " (" + it.cat + ")" : "")];
+    if (it.point) lines.push("· 확인할 보장 포인트: " + it.point);
+    if (it.caution) lines.push("· 약관 확인 사항: " + it.caution);
+    lines.push("이 질병코드가 내 보험에서 어떻게 보장되는지 상담에서 확인하고 싶어요.");
+    inqTopic.value = "질병코드 보장 확인";
+    if (inqTopic.value !== "질병코드 보장 확인") inqTopic.value = "기타 문의";
+    inqMsg.value = lines.join("\n");
+    inqMsgAuto = true;
+    renderInquiry();
+    var inqEl = document.getElementById("inquiry");
+    if (inqEl && !inqEl.hidden) {
+      var y = Math.max(0, inqEl.getBoundingClientRect().top + window.pageYOffset - stickyOffset());
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    toast(it.code + " 코드를 문의내용에 정리했어요.");
+  }
+  function createCodeCard(it, qL) {
+    var card = document.createElement("article");
+    card.className = "code-card";
+    card.setAttribute("data-code", it.code);
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-expanded", "false");
+
+    var head = document.createElement("div");
+    head.className = "code-head";
+    var code = document.createElement("span");
+    code.className = "code";
+    code.textContent = it.code;
+    head.appendChild(code);
+    card.appendChild(head);
+
+    var name = document.createElement("strong");
+    name.textContent = it.ko;
+    card.appendChild(name);
+
+    if (it.en) {
+      var en = document.createElement("p");
+      en.className = "code-en";
+      en.textContent = it.en;
+      card.appendChild(en);
+    }
+
+    var tags = document.createElement("div");
+    tags.className = "code-tags";
+    if (it.cat) {
+      var cat = document.createElement("span");
+      cat.className = "code-cat";
+      cat.textContent = it.cat;
+      tags.appendChild(cat);
+    }
+    var aliasShort = shortAliasText(it, qL);
+    if (aliasShort) {
+      var al = document.createElement("span");
+      al.className = "code-alias";
+      al.textContent = "별칭 · " + aliasShort;
+      tags.appendChild(al);
+    }
+    if (tags.childNodes.length) card.appendChild(tags);
+
+    var hint = document.createElement("span");
+    hint.className = "code-hint";
+    hint.textContent = "보장 포인트 확인 ▾";
+    card.appendChild(hint);
+
+    var more = document.createElement("div");
+    more.className = "code-more";
+    if (it.point) more.appendChild(codeDetailBlock("point", "확인할 보장 포인트", it.point));
+    if (it.caution) more.appendChild(codeDetailBlock("caution", "약관 확인 사항", it.caution));
+    var aliasLong = longAliasText(it);
+    if (aliasLong && aliasLong !== aliasShort) more.appendChild(codeDetailBlock("alias", "같은 뜻의 다른 명칭·검색어", aliasLong));
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-gold code-inquiry";
+    btn.textContent = "이 코드로 상담 문의하기 →";
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      sendCodeToInquiry(it);
+    });
+    more.appendChild(btn);
+    card.appendChild(more);
+
+    function setOpen(open) {
+      card.classList.toggle("open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (codeOpenCode === it.code) setOpen(true);
+
+    function toggle() {
+      var willOpen = !card.classList.contains("open");
+      Array.prototype.forEach.call(codeGrid.querySelectorAll(".code-card.open"), function (o) {
+        o.classList.remove("open");
+        o.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) { setOpen(true); codeOpenCode = it.code; }
+      else { setOpen(false); codeOpenCode = ""; }
+    }
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    return card;
+  }
+  function renderCodes() {
+    if (!codeGrid) return { total: 0, top: [] };
+    var d = currentKcd();
+    var q = codeSearch ? codeSearch.value : "";
+    var qTrim = (q || "").trim();
+    var qL = qTrim.toLowerCase();
+    var cat = codeCatFilter || "";
+
+    if (kcdState === "loading") {
+      codeGrid.innerHTML = "";
+      var loading = document.createElement("div");
+      loading.className = "empty-state code-loading";
+      var sp = document.createElement("span");
+      sp.className = "spinner";
+      sp.setAttribute("aria-hidden", "true");
+      loading.appendChild(sp);
+      loading.appendChild(document.createTextNode(" 공식 질병코드 21,277개를 불러오고 있어요…"));
+      codeGrid.appendChild(loading);
+      if (codeSummary) codeSummary.textContent = "";
+      return { total: 0, top: [] };
+    }
+
+    codeGrid.innerHTML = "";
+    var list = [];
+    var total = 0;
+    var summary = "";
+
+    if (!qTrim && !cat) {
+      list = popularCodeItems(d).map(function (it) { return { it: it, s: 0 }; });
+      total = list.length;
+      summary = "자주 찾는 질병코드 " + fmtCount(total) + "개";
+    } else {
+      list = searchCodeItems(d, qTrim, cat);
+      total = list.length;
+      if (!total) {
+        var empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = cat && qTrim
+          ? "‘" + cat + "’ 분류에서 검색 결과가 없어요. 카테고리를 ‘전체 카테고리’로 바꾸거나 코드 앞자리(예: C, I)로 다시 검색해 보세요."
+          : "검색 결과가 없어요. 코드 앞자리(예: C, I)나 병명 일부로 다시 검색해 보세요.";
+        codeGrid.appendChild(empty);
+        if (codeSummary) codeSummary.textContent = "";
+        syncCodeChipPressed(qTrim);
+        return { total: 0, top: [] };
+      }
+      summary = total > KCD_PAGE_SIZE
+        ? "총 " + fmtCount(total) + "건 중 상위 " + KCD_PAGE_SIZE + "건 표시"
+        : "총 " + fmtCount(total) + "건";
+    }
+
+    var shown = list.slice(0, KCD_PAGE_SIZE);
+    shown.forEach(function (h) {
+      codeGrid.appendChild(createCodeCard(h.it, qL));
+    });
+    if (codeSummary) codeSummary.textContent = summary;
+    syncCodeChipPressed(qTrim);
+    return { total: total, top: list.slice(0, 3).map(function (h) { return h.it; }) };
+  }
+  function setCodeContext(keyword, matched, total) {
     var kw = (keyword || "").trim();
     if (!kw) {
       setInquiryContext("질병코드 보장 확인", "");
       return;
     }
+    var n = typeof total === "number" ? total : (matched ? matched.length : 0);
     setInquiryContext("질병코드 보장 확인",
-      "[질병코드 검색] " + kw + (matched.length
-        ? " → " + matched.slice(0, 3).map(function (c) { return c.code + " " + c.name; }).join(", ")
+      "[질병코드 검색] " + kw + (n && matched && matched.length
+        ? " → " + matched.slice(0, 3).map(function (c) { return c.code + " " + c.ko; }).join(", ") + (n > 3 ? " 외 " + fmtCount(n - 3) + "건" : "")
         : " → 검색 결과 없음") +
       "\n관련 보장을 상담에서 확인하고 싶어요.");
   }
   codeSearch.addEventListener("input", function () {
-    var matched = renderCodes(codeSearch.value);
-    setCodeContext(codeSearch.value, matched);
+    codeOpenCode = "";
+    var res = renderCodes();
+    setCodeContext(codeSearch.value, res.top, res.total);
   });
+  codeSearch.addEventListener("focus", ensureKcdLoaded);
+  if (codeCat) {
+    codeCat.addEventListener("change", function () {
+      codeCatFilter = codeCat.value;
+      codeOpenCode = "";
+      renderCodes();
+    });
+  }
   document.getElementById("codeReset").addEventListener("click", function () {
     codeSearch.value = "";
-    renderCodes("");
-    setCodeContext("", []);
+    codeOpenCode = "";
+    codeCatFilter = "";
+    if (codeCat) codeCat.value = "";
+    renderCodes();
+    setCodeContext("", [], 0);
   });
-  renderCodes("");
+
+  renderCodeCatOptions();
+  renderCodeChips();
+  renderCodeStatus();
+  renderCodeFooter();
+  renderCodes();
 
   /* ---------- silson calculator ---------- */
   var silsonRates = {
@@ -1865,6 +2419,7 @@
     if (viewTitle) viewTitle.textContent = viewTitles[name] || "";
     document.title = name === "home" ? baseTitle : viewTitles[name] + " · " + baseTitle;
     document.body.setAttribute("data-view", name);
+    if (name === "codes") ensureKcdLoaded();
     var topic = viewTopicMap[name];
     if (topic && inqTopic) {
       inqTopic.value = topic;
